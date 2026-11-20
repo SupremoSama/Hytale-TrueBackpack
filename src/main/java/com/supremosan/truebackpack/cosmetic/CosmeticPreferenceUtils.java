@@ -50,6 +50,8 @@ public final class CosmeticPreferenceUtils {
         CosmeticPreference pref = getOrCreate(store, ref);
         pref.setShowQuiver(visible);
         store.replaceComponent(ref, CosmeticPreference.TYPE, pref);
+        var player = store.getComponent(ref, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
+        if (player != null) player.markNeedsSave();
     }
 
     public static boolean toggleQuiver(@Nonnull Store<EntityStore> store,

@@ -81,7 +81,10 @@ public final class HatArmorListener implements EquipmentManager.Listener {
 
             if (currentEquipped != null) {
                 String currentInstanceId = HatItemFactory.getInstanceId(currentEquipped);
-                if (currentInstanceId != null && currentInstanceId.equals(lastInstanceId)) return;
+                if (currentInstanceId != null && currentInstanceId.equals(lastInstanceId)) {
+                    updateDynamicLight(ref, commandBuffer, store, currentEquipped);
+                    return;
+                }
 
                 if (lastInstanceId != null) {
                     clearEquippedFlag(storageComp, lastInstanceId);
