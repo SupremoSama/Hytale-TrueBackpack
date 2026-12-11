@@ -216,5 +216,9 @@ public final class BackpackPaintService {
         private final byte[] bytes;
         private PaintedAsset(String name, byte[] bytes) { super(name, bytes); this.bytes = bytes; }
         @Override protected CompletableFuture<byte[]> getBlob0() { return CompletableFuture.completedFuture(bytes); }
+        @Override protected java.lang.foreign.MemorySegment readBlobPrefix(int length) {
+            var segment = java.lang.foreign.MemorySegment.ofArray(bytes);
+            return segment.byteSize() > length ? segment.asSlice(0, length) : segment;
+        }
     }
 }

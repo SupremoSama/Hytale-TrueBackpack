@@ -957,7 +957,7 @@ public class BackpackWorkbenchPage implements InventoryContent {
                 .getAsset(section.get(pos.x, pos.y, pos.z));
         if (!com.supremosan.truebackpack.util.BackpackWorkbenchUtils.isBackpackWorkbench(block)) return;
         com.hypixel.hytale.builtin.crafting.component.BenchBlock.refreshGrantedAugmentTags(chunkStore, benchRef, pos);
-        var window = new BackpackCraftingWindow(
+        var window = new BackpackCraftingWindow(chunks,
                 pos.x, pos.y, pos.z, section.getRotationIndex(pos.x, pos.y, pos.z), block, bench);
         var uuid = playerRef.getUuid();
         if (bench.getWindows().putIfAbsent(uuid, window) != null) return;

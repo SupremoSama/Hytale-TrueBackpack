@@ -34,9 +34,22 @@ hytale {
     //
     addAssetsDependency = true
 
-    // uncomment if you want to develop your mod against the pre-release version of the game.
+    // Game channel to build against: "release" or "pre-release".
     //
-    //updateChannel = "release"
+    updateChannel = "release"
+}
+
+// hytale-mod 0.8.1 requires HytaleServer.aot.config beside the server; some builds ship none.
+// Keep the real server jar and point the plugin at an empty stand-in for that file.
+run {
+    val gameServerDir = hytale.serverDir.get().asFile
+    if (!gameServerDir.resolve("HytaleServer.aot.config").exists() && !gameServerDir.resolve("HytaleServer.aot").exists()) {
+        val standIn = layout.buildDirectory.dir("aot-stand-in").get().asFile
+        standIn.mkdirs()
+        standIn.resolve("HytaleServer.aot.config").createNewFile()
+        hytale.serverJar = gameServerDir.resolve("HytaleServer.jar")
+        hytale.serverDir = standIn
+    }
 }
 
 java {

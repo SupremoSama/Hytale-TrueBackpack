@@ -10,6 +10,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.SimpleBlockInteraction;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.supremosan.truebackpack.ui.BackpackWorkbenchPage;
 import org.joml.Vector3i;
@@ -24,7 +25,7 @@ public class BackpackWorkbenchInteraction extends SimpleBlockInteraction {
     @Override
     protected void interactWithBlock(@Nonnull World world, @Nonnull CommandBuffer<EntityStore> buffer,
             @Nonnull InteractionType type, @Nonnull InteractionContext context, @Nullable ItemStack held,
-            @Nonnull Vector3i target, @Nonnull CooldownHandler cooldown) {
+            @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i target, @Nonnull CooldownHandler cooldown) {
         var ref = context.getEntity();
         var player = buffer.getComponent(ref, Player.getComponentType());
         var playerRef = buffer.getComponent(ref, PlayerRef.getComponentType());
@@ -39,5 +40,5 @@ public class BackpackWorkbenchInteraction extends SimpleBlockInteraction {
 
     @Override
     protected void simulateInteractWithBlock(@Nonnull InteractionType type, @Nonnull InteractionContext context,
-            @Nullable ItemStack held, @Nonnull World world, @Nonnull Vector3i target) {}
+            @Nullable ItemStack held, @Nonnull World world, @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i target) {}
 }
