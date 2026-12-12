@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.supremosan"
-version = "0.3.7"
+version = "0.3.8"
 val javaVersion = 25
 
 repositories {
@@ -28,6 +28,14 @@ hytale {
     // uncomment if you want to develop your mod against the pre-release version of the game.
     //
     //updateChannel = "release"
+}
+
+hytale.serverDir.orNull?.asFile?.let { serverDir ->
+    val aotFiles = listOf("HytaleServer.aot.config", "HytaleServer.aot").map { serverDir.resolve(it) }
+    if (serverDir.isDirectory && aotFiles.none { it.exists() }) {
+        aotFiles.last().createNewFile()
+        logger.lifecycle("ℹ️ Created placeholder ${aotFiles.last()} (missing AOT cache workaround).")
+    }
 }
 
 java {

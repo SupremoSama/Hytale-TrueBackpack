@@ -19,9 +19,6 @@
       }
     ],
     "DrawType": "Model",
-    "Flags": {
-      "IsUsable": true
-    },
     "HitboxType": "Full",
     "Material": "Solid",
     "Opacity": "Transparent",

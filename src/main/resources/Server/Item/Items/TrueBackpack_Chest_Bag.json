@@ -19,9 +19,6 @@
       }
     ],
     "DrawType": "Model",
-    "Flags": {
-      "IsUsable": true
-    },
     "HitboxType": "Potion",
     "Material": "Empty",
     "Opacity": "Transparent",
