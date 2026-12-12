@@ -432,8 +432,32 @@ public final class CosmeticListener {
             return;
         }
 
-        Model rebuilt = copyModelWithAttachments(current, attachments, body);
+        ModelAttachment[] attachmentArray = attachments.toArray(new ModelAttachment[0]);
+        Model rebuilt = needsFullCopy(current, body)
+                ? copyModelWithAttachments(current, attachmentArray, body)
+                : current.withAttachments(attachmentArray, current.getConditionalAttachmentIds());
         store.replaceComponent(ref, ModelComponent.getComponentType(), new ModelComponent(rebuilt));
+    }
+
+    private static boolean needsFullCopy(@Nonnull Model current,
+                                         @Nonnull BodySkinData body) {
+        if (body.gradientSet() != null && !Objects.equals(current.getGradientSet(), body.gradientSet())) {
+            return true;
+        }
+        if (!body.gradientId().isEmpty() && !Objects.equals(current.getGradientId(), body.gradientId())) {
+            return true;
+        }
+        if (body.texture() != null && !Objects.equals(current.getTexture(), body.texture())) {
+            return true;
+        }
+
+        Map<String, ModelAsset.AnimationSet> animations = current.getAnimationSetMap();
+        for (Map.Entry<String, ModelAsset.AnimationSet> extra : EXTRA_ANIMATION_ENTRIES.entrySet()) {
+            if (animations.get(extra.getKey()) != extra.getValue()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void rememberPreviousModelAsset(@Nonnull Store<EntityStore> store,
@@ -602,7 +626,7 @@ public final class CosmeticListener {
 
     @Nonnull
     private static Model copyModelWithAttachments(@Nonnull Model current,
-                                                  @Nonnull List<ModelAttachment> attachments,
+                                                  @Nonnull ModelAttachment[] attachments,
                                                   @Nonnull BodySkinData body) {
         String gradientSet = body.gradientSet() != null ? body.gradientSet() : current.getGradientSet();
         String gradientId = !body.gradientId().isEmpty() ? body.gradientId() : current.getGradientId();
@@ -619,7 +643,7 @@ public final class CosmeticListener {
                 current.getScale(),
                 current.getRandomAttachmentIds(),
                 current.getConditionalAttachmentIds(),
-                attachments.toArray(new ModelAttachment[0]),
+                attachments,
                 current.getBoundingBox(),
                 current.getModel(),
                 texture,
