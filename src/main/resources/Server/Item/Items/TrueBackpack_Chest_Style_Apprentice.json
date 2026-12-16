@@ -1,0 +1,97 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.TrueBackpack_Chest_Style_Apprentice.name"
+  },
+  "PlayerAnimationsId": "Item",
+  "Icon": "Icons/ItemsGenerated/TrueBackpack_Style_Apprentice.png",
+  "BlockType": {
+    "BlockParticleSetId": "Snow",
+    "BlockSoundSetId": "Cloth",
+    "CustomModel": "Items/Blocks/Apprentice_Backpack_Block.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Items/Backpacks/Apprentice_Backpack_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "DrawType": "Model",
+    "Flags": {
+      "IsUsable": true
+    },
+    "HitboxType": "Plant_Large",
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "ParticleColor": "#a45a26",
+    "BlockEntity": {
+      "Components": {
+        "ItemContainerBlock": {
+          "Capacity": 18
+        },
+        "BackpackContainerState": {}
+      }
+    },
+    "State": {
+      "Definitions": {
+        "CloseWindow": {
+          "InteractionSoundEventId": "SFX_Cloth_Hit",
+          "CustomModelAnimation": "Items/Blocks/Apprentice_Backpack_Close.blockyanim"
+        },
+        "OpenWindow": {
+          "InteractionSoundEventId": "SFX_Cloth_Hit",
+          "CustomModelAnimation": "Items/Blocks/Apprentice_Backpack_Open.blockyanim"
+        }
+      }
+    },
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "VariantRotation": "NESW",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "TrueBackpack_OpenPlaced"
+          }
+        ]
+      }
+    },
+    "CustomModelScale": 0.5,
+    "SupportDropType": "Destroy",
+    "Gathering": {
+      "Soft": {
+        "DropList": {}
+      }
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Backpack"
+    ]
+  },
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -12
+    ]
+  },
+  "ItemSoundSetId": "ISS_Armor_Cloth",
+  "MaxStack": 1,
+  "Interactions": {
+    "Primary": "Block_Primary",
+    "Secondary": "Block_Secondary"
+  },
+  "Quality": "Template"
+}

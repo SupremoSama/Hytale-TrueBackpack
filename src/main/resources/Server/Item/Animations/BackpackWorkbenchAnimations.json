@@ -1,0 +1,64 @@
+{
+  "WiggleWeights": {
+    "X": 3,
+    "XDeceleration": 0.1,
+    "Y": 0.1,
+    "YDeceleration": 0.1,
+    "Z": 0.1,
+    "ZDeceleration": 0.1,
+    "Roll": 0.1,
+    "RollDeceleration": 0.1,
+    "Pitch": 2,
+    "PitchDeceleration": 0.1
+  },
+  "Animations": {
+    "Open": {
+      "ThirdPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Open.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Open.blockyanim",
+      "FirstPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Open_FPS.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.15,
+      "Looping": false
+    },
+    "Sew": {
+      "ThirdPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Sew.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Sew.blockyanim",
+      "FirstPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Sew_FPS.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.15,
+      "Looping": true
+    },
+    "SewOnce": {
+      "ThirdPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Sew.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Sew.blockyanim",
+      "FirstPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Sew_FPS.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.15,
+      "Looping": false
+    },
+    "Hammer": {
+      "ThirdPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Hammer.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Hammer.blockyanim",
+      "FirstPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Hammer_FPS.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.15,
+      "Looping": true
+    },
+    "HammerOnce": {
+      "ThirdPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Hammer.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Hammer.blockyanim",
+      "FirstPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Hammer_FPS.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.15,
+      "Looping": false
+    },
+    "Upgrade": {
+      "ThirdPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Upgrade.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Upgrade.blockyanim",
+      "FirstPerson": "Characters/Animations/BackpackWorkbench/Backpack_Workbench_Upgrade_FPS.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.15,
+      "Looping": true
+    }
+  }
+}

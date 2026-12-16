@@ -160,7 +160,6 @@ public class BackpackInteraction extends SimpleInstantInteraction {
             @Nonnull Ref<EntityStore> owningEntity,
             @Nonnull InventoryComponent.Hotbar hotbar) {
 
-        // CustomInventory owns the slot rules; an equipped backpack swaps into the hand.
         boolean equipped = com.supremosan.custominventory.api.EquipmentManager.equip(
                 owningEntity, store, STORAGE_SLOT, hotbar.getInventory(), (short) context.getHeldItemSlot());
         context.getState().state = equipped ? InteractionState.Finished : InteractionState.Failed;
@@ -288,7 +287,8 @@ public class BackpackInteraction extends SimpleInstantInteraction {
             yaw = Rotation.closestOfDegrees(normalized);
         }
 
-        if (!BlockPlacementUtil.placeBlock(world, placeX, placeY, placeZ, entry.blockId(), yaw, Rotation.None, Rotation.None)) {
+        String appearanceBlock = BlockPlacementUtil.appearanceBlockId(entry.blockId(), BackpackItemFactory.getTransmogSkin(heldItem));
+        if (!BlockPlacementUtil.placeBlock(world, placeX, placeY, placeZ, appearanceBlock, yaw, Rotation.None, Rotation.None)) {
             context.getState().state = InteractionState.Failed;
             return;
         }
@@ -311,6 +311,7 @@ public class BackpackInteraction extends SimpleInstantInteraction {
 
         BackpackContainerState backpackState = chunkStore.getComponent(blockEntityRef, BackpackContainerState.getComponentType());
         if (backpackState != null) {
+            backpackState.setCachedBlockId(entry.blockId());
             backpackState.setTransmogSkin(transmogSkin);
             backpackState.setUpgradeLevel(upgradeLevel);
             backpackState.setCustomName(BackpackItemFactory.getCustomName(heldItem));

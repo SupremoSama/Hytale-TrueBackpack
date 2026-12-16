@@ -59,8 +59,6 @@ public class BackpackContainerSystem extends RefSystem<ChunkStore> {
         BackpackRegistry.BackpackEntry entry = BackpackRegistry.getByBlock(blockId);
         if (entry == null) return;
 
-        // Native initialization resizes to the block asset's base capacity. Keep the full
-        // upgraded inventory aside so it cannot spill overflow items during chunk reload.
         backpackState.pendingContainer = itemContainerBlock.getItemContainer();
         itemContainerBlock.setItemContainer(new SimpleItemContainer(entry.capacity()));
     }
@@ -83,7 +81,6 @@ public class BackpackContainerSystem extends RefSystem<ChunkStore> {
     public static void resizeContainer(ItemContainerBlock block, short capacity, Runnable markDirty) {
         SimpleItemContainer old = block.getItemContainer();
         if (old.getCapacity() != capacity) {
-            // Never silently discard filled overflow slots if a server lowers capacities.
             for (short slot = capacity; slot < old.getCapacity(); slot++)
                 if (!ItemStack.isEmpty(old.getItemStack(slot))) { capacity = old.getCapacity(); break; }
             SimpleItemContainer resized = new SimpleItemContainer(capacity);
@@ -124,6 +121,7 @@ public class BackpackContainerSystem extends RefSystem<ChunkStore> {
                                @Nonnull RemoveReason reason,
                                @Nonnull Store<ChunkStore> store,
                                @Nonnull CommandBuffer<ChunkStore> commandBuffer) {
+        PlacedBackpackSystem.hide(store.getExternalData().getWorld(), commandBuffer.getComponent(ref, backpackStateType));
         if (reason == RemoveReason.UNLOAD) return;
 
         BackpackContainerState backpackState = commandBuffer.getComponent(ref, backpackStateType);
@@ -175,7 +173,6 @@ public class BackpackContainerSystem extends RefSystem<ChunkStore> {
         );
 
         if (holders.length > 0) {
-            // Our serialized backpack owns the items now. Native removal must see an empty container.
             itemContainerBlock.getItemContainer().clear();
             world.execute(() -> entityStore.addEntities(holders, AddReason.SPAWN));
         }

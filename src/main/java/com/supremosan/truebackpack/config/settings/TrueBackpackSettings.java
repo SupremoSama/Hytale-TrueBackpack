@@ -8,13 +8,11 @@ import java.nio.file.Path;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/** Server-wide toggles stored in mods/TrueBackpack/settings.json. */
 public final class TrueBackpackSettings {
 
     private static final String FILE = "settings.json";
     private static final Logger LOGGER = Logger.getLogger("TrueBackpack");
 
-    /** When true, backpacks stay with the player on death instead of dropping. */
     public boolean keepBackpacksOnDeath = false;
 
     private static volatile TrueBackpackSettings current = new TrueBackpackSettings();

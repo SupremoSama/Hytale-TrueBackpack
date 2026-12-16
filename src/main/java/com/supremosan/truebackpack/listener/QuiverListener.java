@@ -28,7 +28,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** The quiver is not an equipment slot, so it is a free-form CustomInventory model attachment. */
 public class QuiverListener {
 
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
@@ -107,7 +106,6 @@ public class QuiverListener {
         boolean shouldHave = hasArrow && visible;
         UUID uuid = UUID.fromString(playerUuid);
 
-        // PlayerModel re-renders on every effective put/remove.
         if (!shouldHave) {
             PlayerModel.removeAttachment(uuid, ATTACHMENT_SLOT_KEY);
             return;

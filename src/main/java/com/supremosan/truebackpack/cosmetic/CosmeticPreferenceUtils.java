@@ -11,10 +11,6 @@ import com.supremosan.truebackpack.registries.BackpackRegistry;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/**
- * Backpack and hat visibility is CustomInventory's per-slot state (the Gear eyes), which it applies
- * when rendering. Only the quiver, which is not an equipment slot, keeps a TrueBackpack preference.
- */
 public final class CosmeticPreferenceUtils {
 
     private CosmeticPreferenceUtils() {
@@ -31,7 +27,6 @@ public final class CosmeticPreferenceUtils {
         return pref;
     }
 
-    /** Helipacks are functional equipment and stay visible independently of the slot's eye. */
     public static boolean isAlwaysVisibleBackpack(@Nullable ItemStack equipped) {
         if (ItemStack.isEmpty(equipped)) return false;
         var entry = BackpackRegistry.getByItem(equipped.getItemId());
@@ -61,7 +56,6 @@ public final class CosmeticPreferenceUtils {
         return next;
     }
 
-    /** Moves hidden backpack/hat preferences from older saves into the matching Gear slots, once. */
     public static void migrateEquipmentVisibility(@Nonnull Store<EntityStore> store,
                                                   @Nonnull Ref<EntityStore> ref) {
         CosmeticPreference pref = store.getComponent(ref, CosmeticPreference.TYPE);

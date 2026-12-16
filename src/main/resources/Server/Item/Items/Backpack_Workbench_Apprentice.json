@@ -99,6 +99,20 @@
     },
     "State": {
       "Definitions": {
+        "CraftCompleted": {
+          "CustomModelAnimation": "Items/Blocks/Backpack_Workbench_Apprentice_Crafting.blockyanim",
+          "Looping": true
+        },
+        "CraftCompletedInstant": {
+          "CustomModelAnimation": "Items/Blocks/Backpack_Workbench_Apprentice_Crafting.blockyanim"
+        },
+        "BackpackBenchOpen": {
+          "CustomModelAnimation": "Items/Blocks/Backpack_Workbench_Apprentice_Open.blockyanim"
+        },
+        "BenchUpgrading": {
+          "CustomModelAnimation": "Items/Blocks/Backpack_Workbench_Apprentice_Upgrading.blockyanim",
+          "Looping": true
+        },
         "Tier2": {
           "CustomModel": "Items/Blocks/Backpack_Workbench_Master.blockymodel",
           "CustomModelTexture": [
@@ -107,7 +121,40 @@
               "Weight": 1
             }
           ],
-          "HitboxType": "TrueBackpack_Bench_Master"
+          "HitboxType": "TrueBackpack_Bench_Master",
+          "State": {
+            "Definitions": {
+              "CraftCompleted": {
+                "CustomModelAnimation": "Items/Blocks/Backpack_Workbench_Master_Crafting.blockyanim",
+                "Looping": true,
+                "State": {
+                  "Definitions": {
+                    "CraftCompletedInstant": "**Backpack_Workbench_Apprentice_State_Definitions_Tier2_State_Definitions_CraftCompletedInstant",
+                    "BackpackBenchOpen": "**Backpack_Workbench_Apprentice_State_Definitions_Tier2_State_Definitions_BackpackBenchOpen"
+                  }
+                }
+              },
+              "CraftCompletedInstant": {
+                "CustomModelAnimation": "Items/Blocks/Backpack_Workbench_Master_Crafting.blockyanim",
+                "State": {
+                  "Definitions": {
+                    "CraftCompleted": "**Backpack_Workbench_Apprentice_State_Definitions_Tier2_State_Definitions_CraftCompleted",
+                    "BackpackBenchOpen": "**Backpack_Workbench_Apprentice_State_Definitions_Tier2_State_Definitions_BackpackBenchOpen"
+                  }
+                }
+              },
+              "BackpackBenchOpen": {
+                "CustomModelAnimation": "Items/Blocks/Backpack_Workbench_Master_Open.blockyanim",
+                "State": {
+                  "Definitions": {
+                    "CraftCompleted": "**Backpack_Workbench_Apprentice_State_Definitions_Tier2_State_Definitions_CraftCompleted",
+                    "CraftCompletedInstant": "**Backpack_Workbench_Apprentice_State_Definitions_Tier2_State_Definitions_CraftCompletedInstant"
+                  }
+                }
+              },
+              "Tier2": "*Backpack_Workbench_Apprentice_State_Definitions_Tier2"
+            }
+          }
         }
       }
     }

@@ -11,7 +11,6 @@ import java.awt.image.BufferedImage;
 import java.io.*;
 import java.util.concurrent.CompletableFuture;
 
-/** Paints the leather layer only; neutral hardware and golden trim retain their original pixels. */
 public final class BackpackPaintService {
     private BackpackPaintService() {}
     public static boolean canPaint(ItemStack stack) {
@@ -19,13 +18,19 @@ public final class BackpackPaintService {
         var visual = visualEntry(stack);
         return eligible(base) && eligible(visual);
     }
+    public static boolean canPaintPlaced(String baseBlockId, String transmogSkin) {
+        var base = BackpackRegistry.getByBlock(baseBlockId);
+        if (!eligible(base)) return false;
+        var skin = BackpackRegistry.getAppearance(transmogSkin);
+        return skin == null || skin.isHelipack() || eligible(skin);
+    }
     private static boolean eligible(BackpackRegistry.BackpackEntry entry) {
         return entry != null && !entry.isHelipack() && !entry.itemId().equalsIgnoreCase("Utility_Fibre_Side_Bag");
     }
     public static BackpackRegistry.BackpackEntry visualEntry(ItemStack stack) {
         var base = BackpackRegistry.getByItem(stack.getItemId());
         if (base == null || base.isHelipack()) return base;
-        var skin = BackpackRegistry.getByItem(BackpackItemFactory.getTransmogSkin(stack));
+        var skin = BackpackRegistry.getAppearance(BackpackItemFactory.getTransmogSkin(stack));
         return skin != null && !skin.isHelipack() ? skin : base;
     }
     public static synchronized String texture(ItemStack stack) {
@@ -39,7 +44,6 @@ public final class BackpackPaintService {
         if (rgb == null) return original;
         var source = CommonAssetRegistry.getByName(original);
         if (source == null) throw new IllegalStateException("Missing backpack texture: " + original);
-        // Source hash invalidates painted textures automatically when an asset pack changes the atlas.
         String name = "Items/Backpacks/Painted/" + source.getHash() + "_v4_" + rgb.substring(1) + ".png";
         if (CommonAssetRegistry.getByName(name) != null) return name;
         try {
@@ -55,10 +59,7 @@ public final class BackpackPaintService {
             return name;
         } catch (IOException e) { throw new IllegalStateException("Could not paint backpack", e); }
     }
-    /** Page-local definitions and textures are immutable while asynchronous client renderers use them. */
     public static final class PreviewSession {
-        // Common-assets rebuilds have no completion acknowledgement in the protocol.
-        // Keep the UI renderer absent while the client repacks its entity texture atlas.
         private static final long ATLAS_SETTLE_MILLIS = 2500;
         private final String prefix = "TrueBackpack_UI_Preview_" + java.util.UUID.randomUUID().toString().replace("-", "") + "_";
         private final java.util.Map<String, com.hypixel.hytale.protocol.ItemBase> items = new java.util.LinkedHashMap<>();
@@ -72,7 +73,6 @@ public final class BackpackPaintService {
             if (sourceItem == null) throw new IOException("Missing preview item " + entry.itemId());
             String texturePath = entry.texture();
             String color = BackpackItemFactory.getPaintColor(stack);
-            // Native appearances require no private asset definition or atlas rebuild.
             if (!canPaint(stack) || color == null) return entry.itemId();
             boolean uploadedTexture = false;
             if (canPaint(stack) && color != null) {
@@ -96,8 +96,6 @@ public final class BackpackPaintService {
             var source = sourceItem.toPacket();
             String id = prefix + previewKey(source, texturePath);
             if (!items.containsKey(id)) {
-                // New PNGs also need the entity texture atlas rebuilt. Queue the definition
-                // without rebuilding models, then rebuild common assets once both are present.
                 var item = nativePreviewItem(source, id, texturePath);
                 player.getPacketHandler().write(previewDefinitionPackets(item, uploadedTexture));
                 items.put(id, item);
@@ -114,7 +112,6 @@ public final class BackpackPaintService {
             atlasReadyAfter = System.nanoTime() + java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(ATLAS_SETTLE_MILLIS);
         }
 
-        /** Recreate native model data with the final atlas UVs before attaching a fresh UI renderer. */
         public void publish(String id, com.hypixel.hytale.server.core.universe.PlayerRef player) {
             var item = items.get(id);
             if (item != null) player.getPacketHandler().write(previewDefinitionPackets(item, false));
@@ -141,7 +138,6 @@ public final class BackpackPaintService {
                 ? new com.hypixel.hytale.protocol.ToClientPacket[]{definition, new com.hypixel.hytale.protocol.packets.setup.RequestCommonAssetsRebuild()}
                 : new com.hypixel.hytale.protocol.ToClientPacket[]{definition};
     }
-    /** Copy the native item definition; never mutate its cached asset packet or create inventory items. */
     public static com.hypixel.hytale.protocol.ItemBase nativePreviewItem(com.hypixel.hytale.protocol.ItemBase source, String id, String texture) {
         var item = new com.hypixel.hytale.protocol.ItemBase(source);
         item.id = id;
@@ -150,7 +146,6 @@ public final class BackpackPaintService {
         item.categories = new String[0];
         return item;
     }
-    /** The setup transfer helper emits WorldLoadProgress and must never be used while Playing. */
     public static com.hypixel.hytale.protocol.ToClientPacket[] livePreviewPackets(String name, byte[] bytes) {
         var asset = new PaintedAsset(name, bytes);
         byte[][] parts = com.hypixel.hytale.common.util.ArrayUtil.split(bytes, CommonAssetModule.MAX_FRAME);
@@ -171,10 +166,8 @@ public final class BackpackPaintService {
                         && mask.getWidth() == image.getWidth() && mask.getHeight() == image.getHeight()) return new BufferedImage[]{gray, mask};
             }
         }
-        // Custom registered backpacks can use their own atlas without adding paint assets.
         return layers(image);
     }
-    /** Grayscale leather base and binary paint mask. The original atlas remains the detail layer. */
     public static BufferedImage[] layers(BufferedImage original) {
         int w = original.getWidth(), h = original.getHeight();
         BufferedImage gray = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
@@ -182,7 +175,6 @@ public final class BackpackPaintService {
         for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
             int pixel = original.getRGB(x, y), a = pixel >>> 24;
             int r = pixel >>> 16 & 255, g = pixel >>> 8 & 255, b = pixel & 255;
-            // Leather is warm brown. Exclude achromatic hardware and bright yellow/gold stitching.
             boolean leather = a > 0 && r > g * 1.08 && g > b * 1.08 && !(r > 150 && g > r * .72 && b < g * .65);
             int shade = neutralShade(r, g, b);
             gray.setRGB(x, y, a << 24 | shade << 16 | shade << 8 | shade);
@@ -190,7 +182,6 @@ public final class BackpackPaintService {
         }
         return new BufferedImage[]{gray, mask};
     }
-    /** Lift brown albedo without a brightness floor, so seams and folds retain their contrast. */
     public static int neutralShade(int r, int g, int b) {
         double luminance = r * .2126 + g * .7152 + b * .0722;
         return (int)Math.round(255 * Math.pow(Math.min(1, luminance / 160), .75));

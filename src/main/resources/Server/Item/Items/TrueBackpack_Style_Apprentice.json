@@ -1,0 +1,32 @@
+{
+  "TranslationProperties": {
+    "Name": "server.truebackpack.items.TrueBackpack_Style_Apprentice.name"
+  },
+  "Icon": "Icons/ItemsGenerated/TrueBackpack_Style_Apprentice.png",
+  "Quality": "Template",
+  "MaxStack": 1,
+  "Model": "Items/Blocks/Apprentice_Backpack_Block.blockymodel",
+  "Texture": "Items/Backpacks/Apprentice_Backpack_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.5,
+    "Rotation": [
+      0,
+      27,
+      0
+    ],
+    "Translation": [
+      -1,
+      -18
+    ]
+  },
+  "Tags": {
+    "Family": [
+      "Backpack"
+    ],
+    "Type": [
+      "Utility"
+    ]
+  },
+  "Scale": 0.5
+}

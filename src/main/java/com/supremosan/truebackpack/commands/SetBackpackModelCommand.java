@@ -54,7 +54,6 @@ public class SetBackpackModelCommand extends AbstractCommand {
 
         BackpackVisualOverride.set(uuid, model, texture);
 
-        // The override replaces the model only; a hidden backpack slot stays hidden.
         if (BackpackArmorListener.hasEquippedBackpack(uuidStr)) PlayerModel.requestRebuild(uuid);
 
         context.sendMessage(Message.raw("[TrueBackpack] Model override set for " + target.getUsername() + " (" + uuidStr + ")."));

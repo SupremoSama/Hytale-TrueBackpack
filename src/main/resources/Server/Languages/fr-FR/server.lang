@@ -5,6 +5,8 @@ truebackpack.items.Utility_Leather_Backpack.name=Petit sac à dos
 truebackpack.items.Utility_Leather_Medium_Backpack.name=Sac à dos moyen
 truebackpack.items.Utility_Leather_Big_Backpack.name=Grand sac à dos
 truebackpack.items.Utility_Leather_Extra_Big_Backpack.name=Très grand sac à dos
+truebackpack.items.TrueBackpack_Style_Apprentice.name=Sac à dos d'apprenti
+truebackpack.items.TrueBackpack_Style_Master.name=Sac à dos de maître
 truebackpack.items.Utility_Torch_Bandana.name=Bandana torche
 truebackpack.tooltip.title=Sac à dos
 truebackpack.tooltip.empty=Vide
@@ -30,6 +32,21 @@ truebackpack.items.Ingredient_Leather_Heavy.name=Cuir lourd
 truebackpack.items.Ingredient_Voidheart.name=Cœur du néant
 truebackpack.items.Ingredient_Bar_Adamantite.name=Lingot d'adamantite
 truebackpack.items.Ingredient_Leather_Storm.name=Cuir de tempête
+items.TrueBackpack_Chest_Bag.name=Sac en fibres
+items.TrueBackpack_Chest_Side.name=Sac à dos latéral
+items.TrueBackpack_Painted_Side.name=Sac à dos latéral
+items.TrueBackpack_Chest_Small.name=Petit sac à dos
+items.TrueBackpack_Painted_Small.name=Petit sac à dos
+items.TrueBackpack_Chest_Medium.name=Sac à dos moyen
+items.TrueBackpack_Painted_Medium.name=Sac à dos moyen
+items.TrueBackpack_Chest_Large.name=Grand sac à dos
+items.TrueBackpack_Painted_Large.name=Grand sac à dos
+items.TrueBackpack_Chest_ExtraLarge.name=Très grand sac à dos
+items.TrueBackpack_Painted_ExtraLarge.name=Très grand sac à dos
+items.TrueBackpack_Chest_Style_Apprentice.name=Sac à dos d'apprenti
+items.TrueBackpack_Painted_Style_Apprentice.name=Sac à dos d'apprenti
+items.TrueBackpack_Chest_Style_Master.name=Sac à dos de maître
+items.TrueBackpack_Painted_Style_Master.name=Sac à dos de maître
 
 # Workbench General / UI
 truebackpack.workbench.title=Établi de Sac à Dos
@@ -88,6 +105,8 @@ truebackpack.workbench.skin.Utility_Leather_Backpack.desc=Sac à dos d'aventure 
 truebackpack.workbench.skin.Utility_Leather_Medium_Backpack.desc=Sac à dos d'explorateur renforcé
 truebackpack.workbench.skin.Utility_Leather_Big_Backpack.desc=Grand sac d'expédition à multiples poches
 truebackpack.workbench.skin.Utility_Leather_Extra_Big_Backpack.desc=Sac de rangement robuste de grande capacité
+truebackpack.workbench.skin.TrueBackpack_Style_Apprentice.desc=Sac en cuir simple à boucle de fer
+truebackpack.workbench.skin.TrueBackpack_Style_Master.desc=Sac à boucles de laiton avec un couchage roulé
 
 # Transmog Statuses
 truebackpack.workbench.status.skin_applied=Apparence appliquée: {0}

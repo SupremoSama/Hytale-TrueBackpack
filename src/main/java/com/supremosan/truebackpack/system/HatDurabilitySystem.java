@@ -3,12 +3,10 @@ package com.supremosan.truebackpack.system;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
+import com.hypixel.hytale.server.core.entity.ItemUtils;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
-import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.supremosan.custominventory.api.ExtraEquipment;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
-import com.hypixel.hytale.server.core.modules.entity.component.DynamicLight;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.supremosan.truebackpack.factory.HatItemFactory;
 import com.supremosan.truebackpack.listener.HatArmorListener;
@@ -52,11 +50,6 @@ public class HatDurabilitySystem extends EntityTickingSystem<EntityStore> {
         if (uuidComp == null) return;
 
         String playerUuid = uuidComp.getUuid().toString();
-        if (!HatArmorListener.hasEquippedHat(playerUuid)) {
-            TICK_COUNTERS.remove(playerUuid);
-            return;
-        }
-
         ExtraEquipment storageComp = archetypeChunk.getComponent(index, ExtraEquipment.getComponentType());
         if (storageComp == null) return;
 
@@ -67,6 +60,8 @@ public class HatDurabilitySystem extends EntityTickingSystem<EntityStore> {
 
         HatEntry entry = HatRegistry.getByItem(hat.getItemId());
         if (entry == null) return;
+        if (entry.dynamicLight() != null && !HatLightSystem.isLit(uuidComp.getUuid())) return;
+        if (!ItemUtils.canDecreaseItemStackDurability(archetypeChunk.getReferenceTo(index), commandBuffer)) return;
 
         int counter = TICK_COUNTERS.merge(playerUuid, 1, Integer::sum);
         if (counter < entry.drainIntervalTicks()) return;
@@ -74,7 +69,7 @@ public class HatDurabilitySystem extends EntityTickingSystem<EntityStore> {
         TICK_COUNTERS.put(playerUuid, 0);
 
         if (hat.isBroken()) {
-            onHatBreak(storageComp, playerUuid, archetypeChunk, index, store, commandBuffer);
+            onHatBreak(storageComp, playerUuid, archetypeChunk.getReferenceTo(index), commandBuffer);
             return;
         }
 
@@ -82,30 +77,19 @@ public class HatDurabilitySystem extends EntityTickingSystem<EntityStore> {
         storageComp.getInventory().setItemStackForSlot(HEAD_SLOT, drained);
 
         if (drained.isBroken()) {
-            onHatBreak(storageComp, playerUuid, archetypeChunk, index, store, commandBuffer);
+            onHatBreak(storageComp, playerUuid, archetypeChunk.getReferenceTo(index), commandBuffer);
         }
     }
 
     private static void onHatBreak(
             @Nonnull ExtraEquipment storageComp,
             @Nonnull String playerUuid,
-            @Nonnull ArchetypeChunk<EntityStore> archetypeChunk,
-            int index,
-            @Nonnull Store<EntityStore> store,
+            @Nonnull Ref<EntityStore> ref,
             @Nonnull CommandBuffer<EntityStore> commandBuffer) {
         storageComp.getInventory().setItemStackForSlot(HEAD_SLOT, ItemStack.EMPTY);
         TICK_COUNTERS.remove(playerUuid);
-
-        Player entity = archetypeChunk.getComponent(index, Player.getComponentType());
-        if (entity != null) {
-            Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
-            // Emptying the slot makes CustomInventory remove the hat model.
-            HatArmorListener.onPlayerRemove(playerUuid);
-
-            if (commandBuffer.getComponent(ref, DynamicLight.getComponentType()) != null) {
-                commandBuffer.removeComponent(ref, DynamicLight.getComponentType());
-            }
-        }
+        HatArmorListener.onPlayerRemove(playerUuid);
+        HatLightSystem.playSound(ref, HatLightSystem.SOUND_OFF, commandBuffer);
     }
 
     public static void onPlayerRemove(@Nonnull String playerUuid) {

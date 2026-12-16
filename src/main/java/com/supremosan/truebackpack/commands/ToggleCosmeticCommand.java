@@ -18,10 +18,6 @@ import com.supremosan.truebackpack.util.I18nHelper;
 
 import javax.annotation.Nonnull;
 
-/**
- * Quiver visibility. The quiver follows carried arrows rather than an equipment slot; backpack and
- * hat visibility belong to the eye beside their CustomInventory Gear slot.
- */
 public class ToggleCosmeticCommand extends AbstractPlayerCommand {
 
     private static final String KEY_QUIVER_VISIBLE = "server.truebackpack.toggle.quiver.visible";
@@ -56,7 +52,6 @@ public class ToggleCosmeticCommand extends AbstractPlayerCommand {
         switch (target) {
             case "quiver" -> {
                 boolean nowVisible = CosmeticPreferenceUtils.toggleQuiver(store, ref);
-                // Adds or removes the quiver attachment for the new preference.
                 QuiverListener.syncQuiverAttachment(playerUuid, player, store, ref);
                 context.sendMessage(Message.raw(I18nHelper.getOrFallback(language,
                         nowVisible ? KEY_QUIVER_VISIBLE : KEY_QUIVER_HIDDEN)));

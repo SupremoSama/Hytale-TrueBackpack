@@ -10,7 +10,6 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
 
-/** Hands an item back to the player (storage, then hotbar), dropping it at their feet as a last resort. */
 public final class BackpackReturnUtil {
 
     private BackpackReturnUtil() {
@@ -30,7 +29,6 @@ public final class BackpackReturnUtil {
         }
     }
 
-    /** Returns what could not be added, or null when everything fit. */
     private static ItemStack tryAdd(InventoryComponent component, @Nonnull ItemStack item) {
         if (component == null) return item;
         ItemContainer container = component.getInventory();

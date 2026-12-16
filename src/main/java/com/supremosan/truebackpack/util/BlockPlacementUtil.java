@@ -11,6 +11,7 @@ import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.util.FillerBlockUtil;
+import com.supremosan.truebackpack.registries.BackpackRegistry;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -18,6 +19,13 @@ import javax.annotation.Nullable;
 public final class BlockPlacementUtil {
 
     private BlockPlacementUtil() {
+    }
+
+    @Nonnull
+    public static String appearanceBlockId(@Nonnull String baseBlockId, @Nullable String transmogSkin) {
+        BackpackRegistry.BackpackEntry look = BackpackRegistry.getAppearance(transmogSkin);
+        if (look == null || look.isHelipack() || look.blockId() == null || look.blockId().isBlank()) return baseBlockId;
+        return BlockType.getAssetMap().getAsset(look.blockId()) != null ? look.blockId() : baseBlockId;
     }
 
     @Nullable

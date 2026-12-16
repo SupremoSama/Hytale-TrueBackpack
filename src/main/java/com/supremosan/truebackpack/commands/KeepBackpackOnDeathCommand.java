@@ -11,7 +11,6 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.concurrent.CompletableFuture;
 
-/** /backpackkeepondeath [true|false] — shows or sets whether backpacks are kept on death. */
 public class KeepBackpackOnDeathCommand extends AbstractCommand {
 
     private final OptionalArg<Boolean> enabledArg;

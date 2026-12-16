@@ -51,6 +51,18 @@ public final class BackpackRegistry {
     private static final Map<String, BackpackEntry> BY_BLOCK = new LinkedHashMap<>();
     private static final Map<String, BackpackEntry> LOOKUP_CACHE = new ConcurrentHashMap<>();
 
+    private static final Map<String, BackpackEntry> STYLES = Map.of(
+            "TrueBackpack_Style_Apprentice", style("Apprentice"),
+            "TrueBackpack_Style_Master", style("Master"));
+
+    private static final String VANILLA_MEDIUM_MODEL = "Items/Back/BackpackBig.blockymodel";
+    private static final String MEDIUM_MODEL = "Items/Backpacks/Medium_Backpack.blockymodel";
+
+    private static BackpackEntry style(String name) {
+        return new BackpackEntry("TrueBackpack_Style_" + name, "TrueBackpack_Chest_Style_" + name, (short) 0,
+                "Items/Backpacks/" + name + "_Backpack.blockymodel", "Items/Backpacks/" + name + "_Backpack_Texture.png", null);
+    }
+
     private BackpackRegistry() {
     }
 
@@ -69,7 +81,8 @@ public final class BackpackRegistry {
     }
 
     private static void register(String itemId, String blockId, short capacity, String model, String texture, @Nullable HelipackConfig helipackConfig) {
-        BackpackEntry entry = new BackpackEntry(itemId, blockId, capacity, model, texture, helipackConfig);
+        String animatedModel = VANILLA_MEDIUM_MODEL.equals(model) ? MEDIUM_MODEL : model;
+        BackpackEntry entry = new BackpackEntry(itemId, blockId, capacity, animatedModel, texture, helipackConfig);
         REGISTRY.put(itemId, entry);
         if (blockId != null && !blockId.isEmpty()) {
             BY_BLOCK.put(blockId, entry);
@@ -100,6 +113,13 @@ public final class BackpackRegistry {
         }
 
         return null;
+    }
+
+    @Nullable
+    public static BackpackEntry getAppearance(@Nullable String id) {
+        if (id == null || id.isEmpty()) return null;
+        BackpackEntry style = STYLES.get(id);
+        return style != null ? style : getByItem(id);
     }
 
     @Nullable

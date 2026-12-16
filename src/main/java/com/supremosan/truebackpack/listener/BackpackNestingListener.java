@@ -74,7 +74,6 @@ public class BackpackNestingListener extends EntityEventSystem<EntityStore, Inve
                     || (equippedFuelItemId != null && !equippedFuelItemId.equals(itemId));
             if (!rejected) continue;
 
-            // Never destroy the item: move it back to the player's inventory (or drop it).
             backpackContainer.setItemStackForSlot(slot, ItemStack.EMPTY, false);
             BackpackReturnUtil.giveBack(ref, item, commandBuffer);
         }

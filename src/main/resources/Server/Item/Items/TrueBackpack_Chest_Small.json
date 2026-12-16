@@ -1,6 +1,6 @@
 {
   "TranslationProperties": {
-    "Name": "server.truebackpack.items.Utility_Leather_Backpack.name"
+    "Name": "server.items.TrueBackpack_Chest_Small.name"
   },
   "PlayerAnimationsId": "Item",
   "Categories": [
@@ -11,7 +11,7 @@
   "BlockType": {
     "BlockParticleSetId": "Snow",
     "BlockSoundSetId": "Cloth",
-    "CustomModel": "Items/Backpacks/Small_Backpack.blockymodel",
+    "CustomModel": "Items/Blocks/Small_Backpack_Block.blockymodel",
     "CustomModelTexture": [
       {
         "Texture": "Items/Back/BackpackBig_Texture.png",
@@ -39,10 +39,12 @@
     "State": {
       "Definitions": {
         "CloseWindow": {
-          "InteractionSoundEventId": "SFX_Cloth_Hit"
+          "InteractionSoundEventId": "SFX_Cloth_Hit",
+          "CustomModelAnimation": "Items/Blocks/Small_Backpack_Close.blockyanim"
         },
         "OpenWindow": {
-          "InteractionSoundEventId": "SFX_Cloth_Hit"
+          "InteractionSoundEventId": "SFX_Cloth_Hit",
+          "CustomModelAnimation": "Items/Blocks/Small_Backpack_Open.blockyanim"
         }
       }
     },
@@ -55,7 +57,13 @@
     },
     "VariantRotation": "NESW",
     "Interactions": {
-      "Use": "Open_Container"
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "TrueBackpack_OpenPlaced"
+          }
+        ]
+      }
     },
     "CustomModelScale": 0.5,
     "SupportDropType": "Destroy",

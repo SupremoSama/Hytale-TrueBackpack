@@ -67,6 +67,20 @@
           }
         ]
       }
+    },
+    "State": {
+      "Definitions": {
+        "CraftCompleted": {
+          "CustomModelAnimation": "Items/Blocks/Backpack_Workbench_Master_Crafting.blockyanim",
+          "Looping": true
+        },
+        "CraftCompletedInstant": {
+          "CustomModelAnimation": "Items/Blocks/Backpack_Workbench_Master_Crafting.blockyanim"
+        },
+        "BackpackBenchOpen": {
+          "CustomModelAnimation": "Items/Blocks/Backpack_Workbench_Master_Open.blockyanim"
+        }
+      }
     }
   },
   "PlayerAnimationsId": "Block",

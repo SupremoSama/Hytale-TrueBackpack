@@ -56,7 +56,6 @@ public class BackpackTooltipListener {
         }
     }
 
-    /** Custom grids read authoritative stacks, so native outbound inventory metadata is not their source. */
     private static String customInventoryTooltip(InventoryItemTooltipContext item) {
         ItemStack stack = item.stack();
         String language = item.inventory().playerRef().getLanguage();

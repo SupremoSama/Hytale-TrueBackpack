@@ -40,7 +40,7 @@
       "itemId": "Utility_Leather_Medium_Backpack",
       "blockId": "TrueBackpack_Chest_Medium",
       "capacity": 18,
-      "model": "Items/Back/BackpackBig.blockymodel",
+      "model": "Items/Backpacks/Medium_Backpack.blockymodel",
       "texture": "Items/Back/BackpackBig_Texture.png"
     },
     {

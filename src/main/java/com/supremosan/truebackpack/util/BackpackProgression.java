@@ -5,14 +5,12 @@ import com.hypixel.hytale.builtin.adventure.memories.MemoriesGameplayConfig;
 import com.hypixel.hytale.server.core.asset.type.item.config.CraftingRecipe;
 import com.hypixel.hytale.server.core.asset.type.gameplay.GameplayConfig;
 
-/** Uses the native recipe requirement and world memory thresholds, including server overrides. */
 public final class BackpackProgression {
     private BackpackProgression() {}
     public record Gate(boolean unlocked, int recorded, int required, int level) {}
     public static int requiredLevel(String itemId) {
         var recipe = CraftingRecipe.getAssetMap().getAsset(itemId + "_Recipe_Generated_0");
         if (recipe != null) return recipe.getRequiredMemoriesLevel();
-        // Fail closed if generated recipes are temporarily unavailable during asset reload.
         return itemId.equals("Utility_Leather_Big_Backpack") || itemId.equals("Utility_Leather_Extra_Big_Backpack") ? 5 : 0;
     }
     public static int threshold(int level, int[] amounts) {

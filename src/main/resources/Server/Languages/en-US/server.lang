@@ -5,6 +5,8 @@ truebackpack.items.Utility_Leather_Backpack.name=Small Backpack
 truebackpack.items.Utility_Leather_Medium_Backpack.name=Medium Backpack
 truebackpack.items.Utility_Leather_Big_Backpack.name=Big Backpack
 truebackpack.items.Utility_Leather_Extra_Big_Backpack.name=Extra Big Backpack
+truebackpack.items.TrueBackpack_Style_Apprentice.name=Apprentice Backpack
+truebackpack.items.TrueBackpack_Style_Master.name=Master Backpack
 truebackpack.items.Utility_Torch_Bandana.name=Torch Bandana
 truebackpack.tooltip.title=Backpack
 truebackpack.tooltip.empty=Empty
@@ -30,6 +32,21 @@ truebackpack.items.Ingredient_Leather_Heavy.name=Heavy Leather
 truebackpack.items.Ingredient_Voidheart.name=Voidheart
 truebackpack.items.Ingredient_Bar_Adamantite.name=Adamantite Bar
 truebackpack.items.Ingredient_Leather_Storm.name=Storm Leather
+items.TrueBackpack_Chest_Bag.name=Fiber Bag
+items.TrueBackpack_Chest_Side.name=Side Backpack
+items.TrueBackpack_Painted_Side.name=Side Backpack
+items.TrueBackpack_Chest_Small.name=Small Backpack
+items.TrueBackpack_Painted_Small.name=Small Backpack
+items.TrueBackpack_Chest_Medium.name=Medium Backpack
+items.TrueBackpack_Painted_Medium.name=Medium Backpack
+items.TrueBackpack_Chest_Large.name=Big Backpack
+items.TrueBackpack_Painted_Large.name=Big Backpack
+items.TrueBackpack_Chest_ExtraLarge.name=Extra Big Backpack
+items.TrueBackpack_Painted_ExtraLarge.name=Extra Big Backpack
+items.TrueBackpack_Chest_Style_Apprentice.name=Apprentice Backpack
+items.TrueBackpack_Painted_Style_Apprentice.name=Apprentice Backpack
+items.TrueBackpack_Chest_Style_Master.name=Master Backpack
+items.TrueBackpack_Painted_Style_Master.name=Master Backpack
 
 # Workbench General / UI
 truebackpack.workbench.title=Backpack Workbench
@@ -88,6 +105,8 @@ truebackpack.workbench.skin.Utility_Leather_Backpack.desc=Classic compact advent
 truebackpack.workbench.skin.Utility_Leather_Medium_Backpack.desc=Reinforced explorer backpack
 truebackpack.workbench.skin.Utility_Leather_Big_Backpack.desc=Expedition multi-pocket pack
 truebackpack.workbench.skin.Utility_Leather_Extra_Big_Backpack.desc=Heavy-duty master storage pack
+truebackpack.workbench.skin.TrueBackpack_Style_Apprentice.desc=Simple leather pack with an iron buckle
+truebackpack.workbench.skin.TrueBackpack_Style_Master.desc=Brass-buckled pack with a bedroll
 
 # Transmog Statuses
 truebackpack.workbench.status.skin_applied=Applied skin: {0}

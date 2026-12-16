@@ -10,10 +10,6 @@ import org.jspecify.annotations.NonNull;
 
 import javax.annotation.Nonnull;
 
-/**
- * TrueBackpack-only cosmetic preferences. Backpack and hat visibility moved to CustomInventory's
- * per-slot equipment visibility; ShowBackpack/ShowHat are read once to migrate older saves.
- */
 public final class CosmeticPreference implements Component<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> {
 
     public static ComponentType<com.hypixel.hytale.server.core.universe.world.storage.EntityStore, CosmeticPreference> TYPE;
@@ -58,7 +54,6 @@ public final class CosmeticPreference implements Component<com.hypixel.hytale.se
         this.equipmentVisibilityMigrated = equipmentVisibilityMigrated;
     }
 
-    /** Legacy value; only read by the CustomInventory migration. */
     public boolean isShowBackpack() {
         return showBackpack;
     }
@@ -67,7 +62,6 @@ public final class CosmeticPreference implements Component<com.hypixel.hytale.se
         return showQuiver;
     }
 
-    /** Legacy value; only read by the CustomInventory migration. */
     public boolean isShowHat() {
         return showHat;
     }
@@ -80,7 +74,6 @@ public final class CosmeticPreference implements Component<com.hypixel.hytale.se
         this.showQuiver = showQuiver;
     }
 
-    /** Resets the legacy values so a repeated migration cannot hide anything again. */
     public void markEquipmentVisibilityMigrated() {
         this.showBackpack = true;
         this.showHat = true;

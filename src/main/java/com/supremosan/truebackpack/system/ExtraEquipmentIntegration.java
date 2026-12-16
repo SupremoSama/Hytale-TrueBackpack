@@ -20,10 +20,6 @@ import com.supremosan.truebackpack.registries.HatRegistry;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/**
- * Connects TrueBackpack item types to CustomInventory's equipment slots. CustomInventory reports
- * equip changes and owns each slot's visibility; TrueBackpack applies the item-specific effects.
- */
 public final class ExtraEquipmentIntegration {
     private static final List<InventoryRegistry.Registration> REGISTRATIONS = new CopyOnWriteArrayList<>();
 
@@ -46,7 +42,6 @@ public final class ExtraEquipmentIntegration {
         REGISTRATIONS.clear();
     }
 
-    /** Equipment metadata follows the slot, including swaps, shift-clicks and hotbar use. */
     public static final class ClearUnequippedFlags extends com.hypixel.hytale.component.system.EntityEventSystem<EntityStore,
             com.hypixel.hytale.server.core.event.events.ecs.InventoryChangeEvent> {
         public ClearUnequippedFlags() { super(com.hypixel.hytale.server.core.event.events.ecs.InventoryChangeEvent.class); }
@@ -67,7 +62,6 @@ public final class ExtraEquipmentIntegration {
         }
     }
 
-    /** CustomInventory re-announces occupied slots on ready; this only migrates older saves. */
     private static void initialize(Ref<EntityStore> ref, Store<EntityStore> store) {
         if (!ref.isValid() || ref.getStore() != store) return;
         var equipment = ExtraEquipment.ensure(ref, store);

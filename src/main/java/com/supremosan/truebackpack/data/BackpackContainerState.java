@@ -5,8 +5,10 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Component;
 import com.hypixel.hytale.component.ComponentType;
+import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.inventory.container.SimpleItemContainer;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -15,6 +17,11 @@ public class BackpackContainerState implements Component<ChunkStore> {
 
     private static ComponentType<ChunkStore, BackpackContainerState> componentType;
     public transient SimpleItemContainer pendingContainer;
+    @Nullable
+    public transient Ref<EntityStore> display;
+    public transient boolean displayOpen;
+    public transient boolean displayQueued;
+    public transient boolean displayFailed;
 
     public static final BuilderCodec<BackpackContainerState> CODEC = BuilderCodec
             .builder(BackpackContainerState.class, BackpackContainerState::new)

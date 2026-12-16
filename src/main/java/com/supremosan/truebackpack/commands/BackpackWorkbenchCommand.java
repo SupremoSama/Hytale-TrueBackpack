@@ -12,9 +12,6 @@ import com.supremosan.truebackpack.ui.BackpackWorkbenchPage;
 
 import javax.annotation.Nonnull;
 
-/**
- * Command to open the backpack transmog and upgrade workbench menu (/transmog or /backpackworkbench).
- */
 public class BackpackWorkbenchCommand extends AbstractPlayerCommand {
 
     public BackpackWorkbenchCommand() {

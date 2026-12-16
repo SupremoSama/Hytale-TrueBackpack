@@ -5,6 +5,8 @@ truebackpack.items.Utility_Leather_Backpack.name=소형 배낭
 truebackpack.items.Utility_Leather_Medium_Backpack.name=중형 배낭
 truebackpack.items.Utility_Leather_Big_Backpack.name=대형 배낭
 truebackpack.items.Utility_Leather_Extra_Big_Backpack.name=특대형 배낭
+truebackpack.items.TrueBackpack_Style_Apprentice.name=견습생 배낭
+truebackpack.items.TrueBackpack_Style_Master.name=장인 배낭
 truebackpack.items.Utility_Torch_Bandana.name=횃불 두건
 truebackpack.tooltip.title=배낭
 truebackpack.tooltip.empty=비어 있음
@@ -30,6 +32,21 @@ truebackpack.items.Ingredient_Leather_Heavy.name=대형 가죽
 truebackpack.items.Ingredient_Voidheart.name=공허의 심장
 truebackpack.items.Ingredient_Bar_Adamantite.name=아다만타이트괴
 truebackpack.items.Ingredient_Leather_Storm.name=폭풍 가죽
+items.TrueBackpack_Chest_Bag.name=섬유 주머니
+items.TrueBackpack_Chest_Side.name=사이드 배낭
+items.TrueBackpack_Painted_Side.name=사이드 배낭
+items.TrueBackpack_Chest_Small.name=소형 배낭
+items.TrueBackpack_Painted_Small.name=소형 배낭
+items.TrueBackpack_Chest_Medium.name=중형 배낭
+items.TrueBackpack_Painted_Medium.name=중형 배낭
+items.TrueBackpack_Chest_Large.name=대형 배낭
+items.TrueBackpack_Painted_Large.name=대형 배낭
+items.TrueBackpack_Chest_ExtraLarge.name=특대형 배낭
+items.TrueBackpack_Painted_ExtraLarge.name=특대형 배낭
+items.TrueBackpack_Chest_Style_Apprentice.name=견습생 배낭
+items.TrueBackpack_Painted_Style_Apprentice.name=견습생 배낭
+items.TrueBackpack_Chest_Style_Master.name=장인 배낭
+items.TrueBackpack_Painted_Style_Master.name=장인 배낭
 
 # Workbench General / UI
 truebackpack.workbench.title=배낭 작업대
@@ -65,6 +82,8 @@ truebackpack.workbench.skin.Utility_Leather_Backpack.desc=클래식하고 컴팩
 truebackpack.workbench.skin.Utility_Leather_Medium_Backpack.desc=강화된 탐험가 배낭
 truebackpack.workbench.skin.Utility_Leather_Big_Backpack.desc=포켓이 많은 원정대 배낭
 truebackpack.workbench.skin.Utility_Leather_Extra_Big_Backpack.desc=대용량 전문 보관 배낭
+truebackpack.workbench.skin.TrueBackpack_Style_Apprentice.desc=철제 버클이 달린 소박한 가죽 배낭
+truebackpack.workbench.skin.TrueBackpack_Style_Master.desc=침낭을 얹은 황동 버클 배낭
 
 # Transmog Statuses
 truebackpack.workbench.status.skin_applied=외형 적용 완료: {0}

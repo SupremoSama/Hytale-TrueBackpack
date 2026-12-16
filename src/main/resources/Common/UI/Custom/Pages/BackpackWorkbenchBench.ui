@@ -1,6 +1,5 @@
 $C = "../Common.ui";
 
-// BenchInfoPanel.ui dimensions; the host supplies its native Top: 180 placement.
 @BenchPanelWidth = 410;
 @BenchPanelHeight = 600;
 

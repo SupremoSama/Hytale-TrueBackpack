@@ -5,6 +5,8 @@ truebackpack.items.Utility_Leather_Backpack.name=小型背包
 truebackpack.items.Utility_Leather_Medium_Backpack.name=中型背包
 truebackpack.items.Utility_Leather_Big_Backpack.name=大型背包
 truebackpack.items.Utility_Leather_Extra_Big_Backpack.name=超大背包
+truebackpack.items.TrueBackpack_Style_Apprentice.name=學徒背包
+truebackpack.items.TrueBackpack_Style_Master.name=大師背包
 truebackpack.items.Utility_Torch_Bandana.name=火把頭巾
 truebackpack.tooltip.title=背包
 truebackpack.tooltip.empty=空
@@ -30,6 +32,21 @@ truebackpack.items.Ingredient_Leather_Heavy.name=重型皮革
 truebackpack.items.Ingredient_Voidheart.name=虛空之心
 truebackpack.items.Ingredient_Bar_Adamantite.name=精金錠
 truebackpack.items.Ingredient_Leather_Storm.name=風暴皮革
+items.TrueBackpack_Chest_Bag.name=纖維布袋
+items.TrueBackpack_Chest_Side.name=側背背包
+items.TrueBackpack_Painted_Side.name=側背背包
+items.TrueBackpack_Chest_Small.name=小型背包
+items.TrueBackpack_Painted_Small.name=小型背包
+items.TrueBackpack_Chest_Medium.name=中型背包
+items.TrueBackpack_Painted_Medium.name=中型背包
+items.TrueBackpack_Chest_Large.name=大型背包
+items.TrueBackpack_Painted_Large.name=大型背包
+items.TrueBackpack_Chest_ExtraLarge.name=超大背包
+items.TrueBackpack_Painted_ExtraLarge.name=超大背包
+items.TrueBackpack_Chest_Style_Apprentice.name=學徒背包
+items.TrueBackpack_Painted_Style_Apprentice.name=學徒背包
+items.TrueBackpack_Chest_Style_Master.name=大師背包
+items.TrueBackpack_Painted_Style_Master.name=大師背包
 
 # Workbench General / UI
 truebackpack.workbench.title=背包工作台
@@ -65,6 +82,8 @@ truebackpack.workbench.skin.Utility_Leather_Backpack.desc=經典便攜探險背�
 truebackpack.workbench.skin.Utility_Leather_Medium_Backpack.desc=加固探險家背包
 truebackpack.workbench.skin.Utility_Leather_Big_Backpack.desc=多口袋遠征背包
 truebackpack.workbench.skin.Utility_Leather_Extra_Big_Backpack.desc=重型大師級超大儲物背包
+truebackpack.workbench.skin.TrueBackpack_Style_Apprentice.desc=帶鐵扣的簡樸皮革背包
+truebackpack.workbench.skin.TrueBackpack_Style_Master.desc=帶鋪蓋捲的黃銅扣背包
 
 # Transmog Statuses
 truebackpack.workbench.status.skin_applied=已套用外觀: {0}

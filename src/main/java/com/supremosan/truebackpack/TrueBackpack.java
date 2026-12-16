@@ -34,8 +34,12 @@ import com.supremosan.truebackpack.listener.BackpackTooltipListener;
 import com.supremosan.truebackpack.listener.HatArmorListener;
 import com.supremosan.truebackpack.listener.QuiverListener;
 import com.supremosan.truebackpack.listener.SortPinListener;
+import com.supremosan.truebackpack.interactions.OpenPlacedBackpackInteraction;
 import com.supremosan.truebackpack.system.BackpackContainerSystem;
+import com.supremosan.truebackpack.system.PlacedBackpackDisplay;
+import com.supremosan.truebackpack.system.PlacedBackpackSystem;
 import com.supremosan.truebackpack.system.HatDurabilitySystem;
+import com.supremosan.truebackpack.system.HatLightSystem;
 import com.supremosan.truebackpack.system.HelipackFlySystem;
 
 import java.util.UUID;
@@ -53,7 +57,6 @@ public class TrueBackpack extends JavaPlugin {
 
     @Override
     protected void setup() {
-        // Dependency metadata orders setup; fail clearly if a partial load violates it.
         com.supremosan.custominventory.CustomInventoryPlugin.get();
         try {
             BackpackConfigService.reloadAndRegister(JUL);
@@ -68,6 +71,11 @@ public class TrueBackpack extends JavaPlugin {
                 BackpackInteraction.class,
                 BackpackInteraction.CODEC);
 
+        this.getCodecRegistry(Interaction.CODEC).register(
+                "TrueBackpack_OpenPlaced",
+                OpenPlacedBackpackInteraction.class,
+                OpenPlacedBackpackInteraction.CODEC);
+
         ComponentType<ChunkStore, BackpackContainerState> type =
                 this.getChunkStoreRegistry().registerComponent(
                         BackpackContainerState.class,
@@ -76,6 +84,9 @@ public class TrueBackpack extends JavaPlugin {
                 );
 
         BackpackContainerState.setComponentType(type);
+
+        PlacedBackpackDisplay.setComponentType(this.getEntityStoreRegistry().registerComponent(
+                PlacedBackpackDisplay.class, () -> PlacedBackpackDisplay.INSTANCE));
 
         CosmeticPreference.register(this);
 
@@ -88,8 +99,6 @@ public class TrueBackpack extends JavaPlugin {
         this.getCommandRegistry().registerCommand(new BackpackWorkbenchCommand());
         this.getCommandRegistry().registerCommand(new KeepBackpackOnDeathCommand());
 
-        // Backpacks kept on death are normally returned on respawn; this covers a player who
-        // logged out dead and came back alive.
         this.getEventRegistry().registerGlobal(PlayerReadyEvent.class, event -> {
             var ref = event.getPlayerRef();
             var world = event.getPlayer().getWorld();
@@ -110,6 +119,7 @@ public class TrueBackpack extends JavaPlugin {
             BackpackArmorListener.onPlayerRemove(uuidStr);
             HatArmorListener.onPlayerRemove(uuidStr);
             HatDurabilitySystem.onPlayerRemove(uuidStr);
+            HatLightSystem.onPlayerRemove(uuid);
         });
 
         this.getCodecRegistry(Interaction.CODEC).register(
@@ -137,14 +147,20 @@ public class TrueBackpack extends JavaPlugin {
         ));
 
         this.getEntityStoreRegistry().registerSystem(new HatDurabilitySystem());
+        this.getEntityStoreRegistry().registerSystem(new HatLightSystem());
         this.getEntityStoreRegistry().registerSystem(new BackpackDeathEvent());
         this.getChunkStoreRegistry().registerSystem(new BackpackContainerSystem());
         getChunkStoreRegistry().registerSystem(new BackpackContainerSystem.AfterNativeContainerSetup());
+        this.getChunkStoreRegistry().registerSystem(new PlacedBackpackSystem());
+        this.getEntityStoreRegistry().registerSystem(new PlacedBackpackSystem.RemoveReloadedDisplays());
 
         BackpackArmorListener.register(this);
         QuiverListener.register(this);
         BackpackNestingListener.register(this);
         SortPinListener.register(this);
+
+        int moving = com.supremosan.truebackpack.system.BackpackMotion.register();
+        LOGGER.atInfo().log("[TrueBackpack] Backpack motion added to %s player animations", moving);
 
         LOGGER.atInfo().log("[TrueBackpack] Ready");
     }

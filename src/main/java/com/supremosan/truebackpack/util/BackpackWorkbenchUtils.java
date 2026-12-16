@@ -3,7 +3,6 @@ package com.supremosan.truebackpack.util;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import javax.annotation.Nullable;
 
-/** Identifies the two backpack crafting benches. */
 public final class BackpackWorkbenchUtils {
     private BackpackWorkbenchUtils() {}
 

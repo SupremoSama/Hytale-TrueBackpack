@@ -6,7 +6,6 @@ Group {
     FlexWeight: 1;
     LayoutMode: Left;
     Padding: (Full: 6);
-    // ColorPicker handles must share a fixed, unscrolled coordinate space.
     Group {
       FlexWeight: 1;
       Anchor: (Right: 16);

@@ -16,6 +16,7 @@ public final class HatRegistry {
             int drainIntervalTicks,
             @Nonnull String modelPath,
             @Nonnull String texturePath,
+            @Nullable String unlitTexturePath,
             @Nullable ColorLight dynamicLight
     ) {
         public HatEntry(
@@ -25,7 +26,7 @@ public final class HatRegistry {
                 @Nonnull String modelPath,
                 @Nonnull String texturePath
         ) {
-            this(baseItemId, maxDurability, drainIntervalTicks, modelPath, texturePath, null);
+            this(baseItemId, maxDurability, drainIntervalTicks, modelPath, texturePath, null, null);
         }
     }
 

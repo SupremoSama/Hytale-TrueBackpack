@@ -17,7 +17,6 @@ import org.joml.Vector3i;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/** The normal Use action for both backpack benches. */
 public class BackpackWorkbenchInteraction extends SimpleBlockInteraction {
     public static final BuilderCodec<BackpackWorkbenchInteraction> CODEC = BuilderCodec.builder(
             BackpackWorkbenchInteraction.class, BackpackWorkbenchInteraction::new, SimpleBlockInteraction.CODEC).build();

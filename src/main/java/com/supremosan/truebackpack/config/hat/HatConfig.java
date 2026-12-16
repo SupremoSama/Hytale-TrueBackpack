@@ -13,6 +13,7 @@ public final class HatConfig {
         public int drainIntervalTicks = 20;
         public String model;
         public String texture;
+        public String unlitTexture;
         public DynamicLightEntry dynamicLight;
 
         public boolean isValid() {

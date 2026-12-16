@@ -49,8 +49,8 @@
   },
   "MaxDurability": 100,
   "Light": {
-    "Color": "#fff",
-    "Radius": 8
+    "Color": "#db8",
+    "Radius": 10
   },
   "TranslationProperties": {
     "Name": "server.truebackpack.items.Utility_Torch_Bandana.name"

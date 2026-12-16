@@ -60,7 +60,6 @@ public class HelipackFlySystem extends EntityTickingSystem<EntityStore> implemen
     private Query<EntityStore> query;
 
     private final Map<UUID, JumpState> jumpStates = new HashMap<>();
-    /** Flying players whose model CustomInventory replaced, which stops the running animation. */
     private final Set<UUID> rebuiltModels = ConcurrentHashMap.newKeySet();
 
     public HelipackFlySystem(
@@ -173,7 +172,6 @@ public class HelipackFlySystem extends EntityTickingSystem<EntityStore> implemen
         MovementManager movementManager = store.getComponent(ref, MovementManager.getComponentType());
         PlayerRef playerRef = Universe.get().getPlayer(uuid);
 
-        // Synchronize FlyMode strictly based on fuel availability
         if (movementManager != null && playerRef != null) {
             syncFlyMode(uuid, playerRef, movementManager, config, armorComp, storageComp, backpackComp);
         }
@@ -184,7 +182,6 @@ public class HelipackFlySystem extends EntityTickingSystem<EntityStore> implemen
         boolean isFlyingNow = current.flying;
         boolean wasFlying = jumpState.isFlying;
 
-        // Player started flying (client detected double-tap Space natively)
         if (isFlyingNow && !wasFlying) {
             if (!hasFuelAvailable) {
                 current.flying = false;
@@ -202,7 +199,6 @@ public class HelipackFlySystem extends EntityTickingSystem<EntityStore> implemen
             return;
         }
 
-        // Player stopped flying (client detected double-tap Space or landed)
         if (!isFlyingNow && wasFlying) {
             disableFlight(uuid, store, ref, movementStatesComponent, jumpState, armorComp, storageComp, backpackComp, config);
             return;
@@ -213,13 +209,11 @@ public class HelipackFlySystem extends EntityTickingSystem<EntityStore> implemen
             return;
         }
 
-        // Active flight: tick fuel consumption
         if (jumpState.isFlying) {
             jumpState.fuelTimer += dt;
             if (jumpState.fuelTimer >= config.fuelConsumeInterval()) {
                 jumpState.fuelTimer = 0f;
                 if (config.requiresFuel() && consumeFuel(backpackComp, config.fuelItemId(), config.fuelConsumeAmount())) {
-                    // Ran out of fuel while flying
                     clearSavedFuelTime(armorComp, storageComp, uuid.toString());
                     disableFlight(uuid, store, ref, movementStatesComponent, jumpState, armorComp, storageComp, backpackComp, config);
                     if (movementManager != null && playerRef != null) {
@@ -313,7 +307,6 @@ public class HelipackFlySystem extends EntityTickingSystem<EntityStore> implemen
         float savedFuelTime = readSavedFuelTime(armorComp, storageComp, uuid.toString());
         boolean hasFuelInBackpack = hasFuel(backpackComp, config.fuelItemId(), config.fuelConsumeAmount());
 
-        // A helipack without fuel in its inventory cannot fly under any circumstances.
         if (config.requiresFuel() && !hasFuelInBackpack) {
             if (savedFuelTime > 0f) {
                 clearSavedFuelTime(armorComp, storageComp, uuid.toString());

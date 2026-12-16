@@ -33,12 +33,6 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/**
- * Backpack capacity, contents and model for CustomInventory's backpack slot. Equip changes arrive
- * through {@link EquipmentManager} ({@link #SLOT_LISTENER}), which also renders the model returned
- * by its attachment while the slot's eye is open. This ECS system only keeps the equipped item's
- * saved contents in step with the native backpack container.
- */
 public class BackpackArmorListener extends EntityEventSystem<EntityStore, InventoryChangeEvent> {
     public static final EquipmentManager.Listener SLOT_LISTENER = new EquipmentManager.Listener() {
         @Override
@@ -119,7 +113,6 @@ public class BackpackArmorListener extends EntityEventSystem<EntityStore, Invent
             @Nonnull Store<EntityStore> store,
             @Nonnull CommandBuffer<EntityStore> commandBuffer,
             @Nonnull InventoryChangeEvent event) {
-        // Equipment slot changes arrive through SLOT_LISTENER.
         if (event.getComponentType() != InventoryComponent.Backpack.getComponentType()) return;
 
         UUIDComponent uuidComponent = archetypeChunk.getComponent(index, UUIDComponent.getComponentType());
@@ -265,8 +258,6 @@ public class BackpackArmorListener extends EntityEventSystem<EntityStore, Invent
             return;
         }
 
-        // A backpack (possibly the equipped one itself) shift-clicked into the backpack grid would be
-        // destroyed by the resize below; take it out first and hand it back afterwards.
         List<ItemStack> nestedBackpacks = extractNestedBackpacks(backpackComp, playerUuid);
 
         if (hadBackpack && backpackComp != null) {
@@ -443,8 +434,6 @@ public class BackpackArmorListener extends EntityEventSystem<EntityStore, Invent
                 }
 
                 BackpackDataStorage.setLiveContents(playerUuid, getAllBackpackContents(bp));
-                // Persist synchronously: unequipping later in the same tick must carry
-                // the latest contents, before queued InventoryChangeEvents are dispatched.
                 CONTENT_LISTENERS.put(playerUuid, bp.registerChangeEvent(change -> {
                     if (Boolean.TRUE.equals(PROCESSING_CONTAINER.get(playerUuid))) return;
                     var equipped = equipContainer.getItemStack(STORAGE_SLOT);
@@ -605,7 +594,6 @@ public class BackpackArmorListener extends EntityEventSystem<EntityStore, Invent
         return item != null ? item.getItemId() : null;
     }
 
-    /** An admin model override (setbackpackmodel) wins over the item's own painted model. */
     @Nullable
     private static ModelAttachment resolveDisplayedVisual(@Nonnull String playerUuid, @Nullable ItemStack stack) {
         if (stack == null || stack.isEmpty()) return null;

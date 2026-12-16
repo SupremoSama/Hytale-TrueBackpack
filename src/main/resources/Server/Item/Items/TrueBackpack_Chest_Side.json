@@ -1,6 +1,6 @@
 {
   "TranslationProperties": {
-    "Name": "server.truebackpack.items.Utility_Leather_Backpack.name"
+    "Name": "server.items.TrueBackpack_Chest_Side.name"
   },
   "PlayerAnimationsId": "Item",
   "Categories": [
@@ -39,10 +39,12 @@
     "State": {
       "Definitions": {
         "CloseWindow": {
-          "InteractionSoundEventId": "SFX_Cloth_Hit"
+          "InteractionSoundEventId": "SFX_Cloth_Hit",
+          "CustomModelAnimation": "Items/Blocks/Side_Backpack_Close.blockyanim"
         },
         "OpenWindow": {
-          "InteractionSoundEventId": "SFX_Cloth_Hit"
+          "InteractionSoundEventId": "SFX_Cloth_Hit",
+          "CustomModelAnimation": "Items/Blocks/Side_Backpack_Open.blockyanim"
         }
       }
     },
@@ -55,7 +57,13 @@
     },
     "VariantRotation": "NESW",
     "Interactions": {
-      "Use": "Open_Container"
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "TrueBackpack_OpenPlaced"
+          }
+        ]
+      }
     },
     "CustomModelScale": 0.5,
     "SupportDropType": "Destroy",

@@ -27,9 +27,6 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.*;
 
-/**
- * Backpack-specific content hosted by CustomInventory. Native grids, input and page lifetime belong to the host.
- */
 public class BackpackWorkbenchPage implements InventoryContent {
     public static final String VIEW_ID = "truebackpack:workbench";
     private final PlayerRef playerRef;
@@ -90,11 +87,11 @@ public class BackpackWorkbenchPage implements InventoryContent {
             new SkinOption("Utility_Leather_Backpack", "server.truebackpack.workbench.skin.Utility_Leather_Backpack.desc", "Utility_Leather_Backpack"),
             new SkinOption("Utility_Leather_Medium_Backpack", "server.truebackpack.workbench.skin.Utility_Leather_Medium_Backpack.desc", "Utility_Leather_Medium_Backpack"),
             new SkinOption("Utility_Leather_Big_Backpack", "server.truebackpack.workbench.skin.Utility_Leather_Big_Backpack.desc", "Utility_Leather_Big_Backpack"),
-            new SkinOption("Utility_Leather_Extra_Big_Backpack", "server.truebackpack.workbench.skin.Utility_Leather_Extra_Big_Backpack.desc", "Utility_Leather_Extra_Big_Backpack")
+            new SkinOption("Utility_Leather_Extra_Big_Backpack", "server.truebackpack.workbench.skin.Utility_Leather_Extra_Big_Backpack.desc", "Utility_Leather_Extra_Big_Backpack"),
+            new SkinOption("TrueBackpack_Style_Apprentice", "server.truebackpack.workbench.skin.TrueBackpack_Style_Apprentice.desc", "TrueBackpack_Style_Apprentice"),
+            new SkinOption("TrueBackpack_Style_Master", "server.truebackpack.workbench.skin.TrueBackpack_Style_Master.desc", "TrueBackpack_Style_Master")
     );
 
-    // Tier upgrades trade in the current backpack, so they cost less than crafting the target from
-    // scratch (see its item recipe), except Extra Big, whose recipe already consumes a Big Backpack. Materials follow the base-game armor ladder: Copper/Linen -> Iron/Medium leather -> Cobalt/Shadoweave -> Adamantite/Cindercloth.
     private static final Map<String, TierUpgrade> TIER_UPGRADES = new LinkedHashMap<>();
     static {
         TIER_UPGRADES.put("Utility_Fibre_Side_Bag", new TierUpgrade(
@@ -129,8 +126,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
         ));
     }
 
-    // Extra Big Backpack capacity levels: 36 base + 9 slots per level, capped at 99 (level 7).
-    // Levels 1-3 stay on Zone 4 materials; levels 4-7 add Void materials on top of Adamantite.
     private static final short EXTRA_BIG_BASE_CAPACITY = 36;
     private static final Map<Integer, LevelUpgrade> LEVEL_UPGRADES = new LinkedHashMap<>();
     static {
@@ -181,7 +176,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
         return new InventoryPageDefinition(VIEW_ID, text("page.personalize"), 0, context -> this);
     }
 
-    /** One content/controller and extension are created for each player opening. */
     public static boolean open(Ref<EntityStore> ref, Store<EntityStore> store, PlayerRef playerRef) {
         var content = new BackpackWorkbenchPage(playerRef);
         return CustomInventoryPlugin.get().openView(ref, store, playerRef,
@@ -341,7 +335,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
         }
 
         if (activeBp == null) {
-            // Hide all content inside the UI and make only the text appear
             commandBuilder.set("#BackpackHeader.Visible", false);
             commandBuilder.set("#WorkbenchList.Visible", false);
             commandBuilder.set("#LoadingContainer.Visible", true);
@@ -627,7 +620,7 @@ public class BackpackWorkbenchPage implements InventoryContent {
             editedStack = bp.stack(); editedContainer = bp.container(); editedSlot = bp.slot();
             draftName = BackpackItemFactory.getCustomName(bp.stack());
             draftSkin = BackpackItemFactory.getTransmogSkin(bp.stack());
-            if (draftSkin == null || BackpackRegistry.getByItem(draftSkin) == null) draftSkin = "default";
+            if (draftSkin == null || BackpackRegistry.getAppearance(draftSkin) == null) draftSkin = "default";
             draftColor = BackpackItemFactory.getPaintColor(bp.stack());
             draftUsePaint = draftColor != null;
             if (draftColor == null) draftColor = "#FFFFFF";
@@ -668,8 +661,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
         cb.set("#PaintControls.Visible", paintable);
         cb.set("#PaintExcluded.Visible", !paintable);
         cb.set("#PreviewColor.Text", paintable && draftUsePaint ? draftColor : text("original"));
-        // Deliver the empty host before asset packets, including during the initial page
-        // build. Debouncing also avoids rebuilding the atlas for every picker movement.
         cb.clear("#PaintPreviewHost");
         cb.set("#PreviewHint.Text", text("personalize.preview_loading"));
         long revision = ++previewRevision;
@@ -720,7 +711,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
         return "personalize.native_hint";
     }
 
-    /** Personalize prompts follow CustomInventory's keyboard/controller mode. */
     private void applyInputHints(UICommandBuilder cb) {
         if (!"personalize".equals(renderedTab)) return;
         cb.set("#PreviewHint.Text", text(hintKey()));
@@ -763,7 +753,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
             sendRefresh(ref, store);
         }
     }
-    /** The equipped backpack's paint or skin changed; CustomInventory re-renders its model. */
     private void rebuildBackpack(Ref<EntityStore> ref, Store<EntityStore> store) {
         PlayerModel.requestRebuild(ref, store);
     }
@@ -823,7 +812,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
             upgraded = BackpackItemFactory.createBackpackInstance(upgraded);
         }
 
-        // Preserve all saved contents!
         List<ItemStack> contents;
         InventoryComponent.Backpack bpComp = store.getComponent(ref, InventoryComponent.Backpack.getComponentType());
         if (activeBp.isEquippedArmor() && bpComp != null) {
@@ -835,7 +823,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
         }
         upgraded = BackpackItemFactory.saveContents(upgraded, contents);
 
-        // Preserve transmog skin if present
         if (BackpackItemFactory.hasTransmogSkin(oldStack)) {
             upgraded = BackpackItemFactory.setTransmogSkin(upgraded, BackpackItemFactory.getTransmogSkin(oldStack));
         }
@@ -929,7 +916,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
                 BlockPlacementUtil.getBlockType(world, benchPosition.x, benchPosition.y, benchPosition.z));
     }
 
-    /** Keep native recipe validation, queues, memories and material transactions. */
     public static void openAt(Ref<EntityStore> ref, Store<EntityStore> store, PlayerRef playerRef, org.joml.Vector3i pos) {
         var page = new BackpackWorkbenchPage(playerRef, pos);
         page.openCraftingSession(ref, store);
@@ -973,6 +959,9 @@ public class BackpackWorkbenchPage implements InventoryContent {
         try {
             if (!CustomInventoryPlugin.get().openView(ref, store, playerRef, definition(), extension(), window)) {
                 abortCraftingSession(ref, store, player, bench, uuid, window);
+            } else {
+                if (bench.getWindows().size() == 1) window.playOpenAnimation(world);
+                window.startWorker(ref);
             }
         } catch (RuntimeException | Error failure) {
             abortCraftingSession(ref, store, player, bench, uuid, window);
@@ -1005,9 +994,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
         previewRevision++;
         if (pendingPreview != null) pendingPreview.cancel(false);
         if (craftingWindow != null) {
-            // The client owns closing windows attached through
-            // openCustomPageWithWindows. Calling WindowManager.closeWindow here
-            // races its CloseWindow packet and causes "Window id is invalid".
             craftingWindow.onChanged(null);
         }
         activeContext = null;
@@ -1138,7 +1124,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
         if (selectedRecipeId == null || recipes.stream().noneMatch(r -> r.getId().equals(selectedRecipeId) && recipeUnlocked(r, store)))
             selectedRecipeId = recipes.stream().filter(r -> recipeUnlocked(r, store)).map(r -> r.getId()).findFirst().orElse(null);
         if (mount) cb.append("#CraftingContent", "Pages/BackpackCraftingPanel.ui");
-        // Rebind every mounted control together when the host advances its content event generation.
         eb.addEventBinding(CustomUIEventBindingType.Activating, "#CraftButton",
                 new EventData().append("Action", "CraftRecipe"));
         cb.set("#RecipeDetails.Visible", selectedRecipeId != null);
@@ -1166,8 +1151,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
                     || (player != null && player.getPlayerConfigData().getKnownRecipes()
                     .contains(candidate.getPrimaryOutput().getItemId()));
             boolean allowed = (creative || materials) && known && memory;
-            // Match the game's memory lock: hide the item behind the rune and
-            // explain the unlock condition in its native localized tooltip.
             cb.set(row + " #RecipeIcon" + column + ".Visible", memory);
             cb.set(row + " #MemoryLocked" + column + ".Visible", !memory);
             cb.set(row + " #Unavailable" + column + ".Visible", memory && !allowed);
@@ -1176,7 +1159,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
                         store.getExternalData().getWorld().getGameplayConfig()));
                 cb.set(row + " #MemoryLocked" + column + ".TooltipTextSpans", tooltip);
             } else {
-                // Text-span resets must use the formatted-message payload, not BSON null.
                 cb.set(row + " #MemoryLocked" + column + ".TooltipTextSpans", Message.raw(""));
             }
             if (memory) {
@@ -1231,7 +1213,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
 
     @Nullable
     public static ActiveBackpack findActiveBackpack(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
-        // 1. Hand item
         ItemStack handItem = InventoryComponent.getItemInHand(store, ref);
         if (handItem != null && BackpackRegistry.isBackpack(handItem.getItemId())) {
             InventoryComponent.Hotbar hotbar = store.getComponent(ref, InventoryComponent.Hotbar.getComponentType());
@@ -1243,7 +1224,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
             }
         }
 
-        // 2. Dedicated backpack equipment slot
         var armor = store.getComponent(ref, com.supremosan.custominventory.api.ExtraEquipment.TYPE);
         if (armor != null) {
             ItemStack chest = armor.getInventory().getItemStack((short) 1);
@@ -1252,7 +1232,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
             }
         }
 
-        // 3. Hotbar
         InventoryComponent.Hotbar hotbar = store.getComponent(ref, InventoryComponent.Hotbar.getComponentType());
         if (hotbar != null) {
             ItemContainer inv = hotbar.getInventory();
@@ -1264,7 +1243,6 @@ public class BackpackWorkbenchPage implements InventoryContent {
             }
         }
 
-        // 4. Storage
         InventoryComponent.Storage storage = store.getComponent(ref, InventoryComponent.Storage.getComponentType());
         if (storage != null) {
             ItemContainer inv = storage.getInventory();

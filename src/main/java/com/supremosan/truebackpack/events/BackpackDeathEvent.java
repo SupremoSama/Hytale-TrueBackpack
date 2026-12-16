@@ -63,8 +63,6 @@ public class BackpackDeathEvent extends DeathSystems.OnDeathSystem {
 
     @Override
     public @Nonnull Set<Dependency<EntityStore>> getDependencies() {
-        // Run after the death settings are resolved, but before anything drops the inventory;
-        // otherwise backpacks get dropped as items (e.g. with "drop all").
         return Set.of(
                 new SystemDependency<>(Order.AFTER, DeathSystems.PlayerDropItemsConfig.class),
                 new SystemDependency<>(Order.BEFORE, ExtraEquipmentDeathSystem.class),
@@ -190,7 +188,8 @@ public class BackpackDeathEvent extends DeathSystems.OnDeathSystem {
             @Nonnull BackpackEntry entry,
             int x, int y, int z) {
 
-        if (!BlockPlacementUtil.placeBlock(world, x, y, z, entry.blockId, Rotation.None, Rotation.None, Rotation.None)) return;
+        String appearanceBlock = BlockPlacementUtil.appearanceBlockId(entry.blockId(), entry.transmogSkin());
+        if (!BlockPlacementUtil.placeBlock(world, x, y, z, appearanceBlock, Rotation.None, Rotation.None, Rotation.None)) return;
 
         Ref<ChunkStore> blockEntityRef = BlockModule.getBlockEntity(world, x, y, z);
         if (blockEntityRef == null || !blockEntityRef.isValid()) return;
@@ -201,6 +200,7 @@ public class BackpackDeathEvent extends DeathSystems.OnDeathSystem {
 
         BackpackContainerState backpackState = chunkStore.getComponent(blockEntityRef, BackpackContainerState.getComponentType());
         if (backpackState != null) {
+            backpackState.setCachedBlockId(entry.blockId());
             backpackState.setTransmogSkin(entry.transmogSkin());
             backpackState.setUpgradeLevel(entry.upgradeLevel());
             backpackState.setCustomName(entry.customName());
@@ -325,7 +325,6 @@ public class BackpackDeathEvent extends DeathSystems.OnDeathSystem {
         return found;
     }
 
-    /** Mirrors DeathSystems.DropPlayerDeathItems / ExtraEquipmentDeathSystem: would the game drop this item? */
     private static boolean gameDropsOnDeath(@Nonnull DeathComponent death, @Nonnull ItemStack item) {
         return switch (death.getItemsLossMode()) {
             case ALL -> true;
@@ -343,7 +342,6 @@ public class BackpackDeathEvent extends DeathSystems.OnDeathSystem {
         BackpackDeathKeeper.restore(ref, commandBuffer);
     }
 
-    /** Containers in the same order as {@link #collectAndRemoveBackpacks}; used to put kept backpacks back. */
     @Nonnull
     static ItemContainer[] playerContainers(@Nonnull Ref<EntityStore> ref, @Nonnull com.hypixel.hytale.component.ComponentAccessor<EntityStore> accessor) {
         var equipment = accessor.getComponent(ref, com.supremosan.custominventory.api.ExtraEquipment.TYPE);
@@ -355,7 +353,7 @@ public class BackpackDeathEvent extends DeathSystems.OnDeathSystem {
                 armor != null ? armor.getInventory() : null,
                 storage != null ? storage.getInventory() : null,
                 hotbar != null ? hotbar.getInventory() : null,
-                null // backpack grid: never restore a backpack into a backpack
+                null
         };
     }
 

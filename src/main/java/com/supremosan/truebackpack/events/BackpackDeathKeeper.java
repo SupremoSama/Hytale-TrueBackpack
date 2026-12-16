@@ -23,10 +23,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Holds backpacks taken from a dying player (keepBackpacksOnDeath) until they respawn. Saved to
- * disk so a restart or disconnect while dead does not lose them.
- */
 public final class BackpackDeathKeeper {
 
     private static final Logger LOGGER = Logger.getLogger("TrueBackpack");
@@ -57,7 +53,6 @@ public final class BackpackDeathKeeper {
         }
     }
 
-    /** Puts kept backpacks back into their original slots, or the inventory, or at the player's feet. */
     public static synchronized void restore(@Nonnull Ref<EntityStore> ref, @Nonnull ComponentAccessor<EntityStore> accessor) {
         UUIDComponent uuidComp = accessor.getComponent(ref, UUIDComponent.getComponentType());
         if (uuidComp == null) return;
@@ -69,7 +64,7 @@ public final class BackpackDeathKeeper {
             Files.deleteIfExists(file(playerUuid));
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "[TrueBackpack] Failed to clear kept backpacks for " + playerUuid, e);
-            return; // keep the file rather than risk restoring twice
+            return;
         }
 
         ItemContainer[] containers = BackpackDeathEvent.playerContainers(ref, accessor);

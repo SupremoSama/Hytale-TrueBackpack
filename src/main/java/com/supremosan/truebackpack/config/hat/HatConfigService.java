@@ -27,7 +27,28 @@ public final class HatConfigService {
         if (cfg.hats == null) {
             cfg.hats = new ArrayList<>();
         }
+        if (upgradeTorchBandana(cfg)) ConfigHelper.save(CONFIG_FILE, cfg);
         return cfg;
+    }
+
+    static boolean upgradeTorchBandana(HatConfig cfg) {
+        boolean changed = false;
+        for (HatConfig.Entry e : cfg.hats) {
+            if (e == null || !"Utility_Torch_Bandana".equals(e.itemId)) continue;
+            if (e.unlitTexture == null && "Items/Hats/Torch_Bandana_Texture.png".equals(e.texture)) {
+                e.unlitTexture = "Items/Hats/Torch_Bandana_Unlit_Texture.png";
+                changed = true;
+            }
+            var light = e.dynamicLight;
+            if (light != null && light.radius == 8 && light.red == 10 && light.green == 10 && light.blue == 10) {
+                light.radius = 10;
+                light.red = 13;
+                light.green = 11;
+                light.blue = 8;
+                changed = true;
+            }
+        }
+        return changed;
     }
 
     private static int registerAll(HatConfig cfg, Logger logger) {
@@ -49,6 +70,7 @@ public final class HatConfigService {
                         e.drainIntervalTicks,
                         e.model,
                         e.texture,
+                        e.unlitTexture,
                         light
                 ));
                 count++;

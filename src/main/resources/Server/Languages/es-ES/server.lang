@@ -5,6 +5,8 @@ truebackpack.items.Utility_Leather_Backpack.name=Mochila pequeña
 truebackpack.items.Utility_Leather_Medium_Backpack.name=Mochila mediana
 truebackpack.items.Utility_Leather_Big_Backpack.name=Mochila grande
 truebackpack.items.Utility_Leather_Extra_Big_Backpack.name=Mochila gigante
+truebackpack.items.TrueBackpack_Style_Apprentice.name=Mochila de aprendiz
+truebackpack.items.TrueBackpack_Style_Master.name=Mochila de maestro
 truebackpack.items.Utility_Torch_Bandana.name=Bandana con antorcha
 truebackpack.tooltip.title=Mochila
 truebackpack.tooltip.empty=Vacío
@@ -30,6 +32,21 @@ truebackpack.items.Ingredient_Leather_Heavy.name=Cuero pesado
 truebackpack.items.Ingredient_Voidheart.name=Corazón del vacío
 truebackpack.items.Ingredient_Bar_Adamantite.name=Barra de adamantita
 truebackpack.items.Ingredient_Leather_Storm.name=Cuero de tormenta
+items.TrueBackpack_Chest_Bag.name=Bolsa de fibra
+items.TrueBackpack_Chest_Side.name=Mochila lateral
+items.TrueBackpack_Painted_Side.name=Mochila lateral
+items.TrueBackpack_Chest_Small.name=Mochila pequeña
+items.TrueBackpack_Painted_Small.name=Mochila pequeña
+items.TrueBackpack_Chest_Medium.name=Mochila mediana
+items.TrueBackpack_Painted_Medium.name=Mochila mediana
+items.TrueBackpack_Chest_Large.name=Mochila grande
+items.TrueBackpack_Painted_Large.name=Mochila grande
+items.TrueBackpack_Chest_ExtraLarge.name=Mochila gigante
+items.TrueBackpack_Painted_ExtraLarge.name=Mochila gigante
+items.TrueBackpack_Chest_Style_Apprentice.name=Mochila de aprendiz
+items.TrueBackpack_Painted_Style_Apprentice.name=Mochila de aprendiz
+items.TrueBackpack_Chest_Style_Master.name=Mochila de maestro
+items.TrueBackpack_Painted_Style_Master.name=Mochila de maestro
 
 # Workbench General / UI
 truebackpack.workbench.title=Mesa de Mochilas
@@ -88,6 +105,8 @@ truebackpack.workbench.skin.Utility_Leather_Backpack.desc=Mochila clásica y com
 truebackpack.workbench.skin.Utility_Leather_Medium_Backpack.desc=Mochila de explorador reforzada
 truebackpack.workbench.skin.Utility_Leather_Big_Backpack.desc=Mochila de expedición multibolsillos
 truebackpack.workbench.skin.Utility_Leather_Extra_Big_Backpack.desc=Mochila de almacenamiento maestro resistente
+truebackpack.workbench.skin.TrueBackpack_Style_Apprentice.desc=Mochila de cuero sencilla con hebilla de hierro
+truebackpack.workbench.skin.TrueBackpack_Style_Master.desc=Mochila con hebillas de latón y saco de dormir
 
 # Transmog Statuses
 truebackpack.workbench.status.skin_applied=Aspecto aplicado: {0}

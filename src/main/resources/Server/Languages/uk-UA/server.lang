@@ -5,6 +5,8 @@ truebackpack.items.Utility_Leather_Backpack.name=Малий рюкзак
 truebackpack.items.Utility_Leather_Medium_Backpack.name=Середній рюкзак
 truebackpack.items.Utility_Leather_Big_Backpack.name=Великий рюкзак
 truebackpack.items.Utility_Leather_Extra_Big_Backpack.name=Величезний рюкзак
+truebackpack.items.TrueBackpack_Style_Apprentice.name=Рюкзак учня
+truebackpack.items.TrueBackpack_Style_Master.name=Рюкзак майстра
 truebackpack.items.Utility_Torch_Bandana.name=Бандана зі смолоскипом
 truebackpack.tooltip.title=Рюкзак
 truebackpack.tooltip.empty=Порожньо
@@ -30,6 +32,21 @@ truebackpack.items.Ingredient_Leather_Heavy.name=Важка шкіра
 truebackpack.items.Ingredient_Voidheart.name=Серце порожнечі
 truebackpack.items.Ingredient_Bar_Adamantite.name=Адамантитовий зливок
 truebackpack.items.Ingredient_Leather_Storm.name=Грозова шкіра
+items.TrueBackpack_Chest_Bag.name=Волокниста сумка
+items.TrueBackpack_Chest_Side.name=Бічний рюкзак
+items.TrueBackpack_Painted_Side.name=Бічний рюкзак
+items.TrueBackpack_Chest_Small.name=Малий рюкзак
+items.TrueBackpack_Painted_Small.name=Малий рюкзак
+items.TrueBackpack_Chest_Medium.name=Середній рюкзак
+items.TrueBackpack_Painted_Medium.name=Середній рюкзак
+items.TrueBackpack_Chest_Large.name=Великий рюкзак
+items.TrueBackpack_Painted_Large.name=Великий рюкзак
+items.TrueBackpack_Chest_ExtraLarge.name=Величезний рюкзак
+items.TrueBackpack_Painted_ExtraLarge.name=Величезний рюкзак
+items.TrueBackpack_Chest_Style_Apprentice.name=Рюкзак учня
+items.TrueBackpack_Painted_Style_Apprentice.name=Рюкзак учня
+items.TrueBackpack_Chest_Style_Master.name=Рюкзак майстра
+items.TrueBackpack_Painted_Style_Master.name=Рюкзак майстра
 
 # Workbench General / UI
 truebackpack.workbench.title=Верстат рюкзаків
@@ -65,6 +82,8 @@ truebackpack.workbench.skin.Utility_Leather_Backpack.desc=Класичний к�
 truebackpack.workbench.skin.Utility_Leather_Medium_Backpack.desc=Посилений рюкзак дослідника
 truebackpack.workbench.skin.Utility_Leather_Big_Backpack.desc=Експедиційний рюкзак з багатьма кишенями
 truebackpack.workbench.skin.Utility_Leather_Extra_Big_Backpack.desc=Надважкий місткий рюкзак
+truebackpack.workbench.skin.TrueBackpack_Style_Apprentice.desc=Простий шкіряний рюкзак із залізною пряжкою
+truebackpack.workbench.skin.TrueBackpack_Style_Master.desc=Рюкзак із латунними пряжками та спальником
 
 # Transmog Statuses
 truebackpack.workbench.status.skin_applied=Застосовано вигляд: {0}

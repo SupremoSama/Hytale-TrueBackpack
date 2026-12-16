@@ -1,8 +1,6 @@
 package com.supremosan.truebackpack.listener;
 
 import com.hypixel.hytale.component.*;
-import com.hypixel.hytale.protocol.ColorLight;
-import com.hypixel.hytale.protocol.DynamicLightUpdate;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAttachment;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
@@ -10,12 +8,11 @@ import com.supremosan.custominventory.api.EquipmentManager;
 import com.supremosan.custominventory.api.ExtraEquipment;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
-import com.hypixel.hytale.server.core.modules.entity.component.DynamicLight;
-import com.hypixel.hytale.server.core.modules.entity.tracker.EntityTrackerSystems;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.supremosan.truebackpack.factory.HatItemFactory;
 import com.supremosan.truebackpack.registries.HatRegistry;
 import com.supremosan.truebackpack.registries.HatRegistry.HatEntry;
+import com.supremosan.truebackpack.system.HatLightSystem;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -23,10 +20,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Hat model and light for CustomInventory's hat slot. CustomInventory reports slot changes and
- * renders {@link #attachment} while the slot's eye is open; this class adds the hat specifics.
- */
 public final class HatArmorListener implements EquipmentManager.Listener {
     private static final short HEAD_SLOT = ExtraEquipment.HAT;
 
@@ -36,10 +29,6 @@ public final class HatArmorListener implements EquipmentManager.Listener {
     public static final HatArmorListener INSTANCE = new HatArmorListener();
 
     private HatArmorListener() {
-    }
-
-    public static boolean hasEquippedHat(@Nonnull String playerUuid) {
-        return LAST_KNOWN_EQUIPPED.containsKey(playerUuid);
     }
 
     @Override
@@ -55,20 +44,18 @@ public final class HatArmorListener implements EquipmentManager.Listener {
         ExtraEquipment storageComp = store.getComponent(ref, ExtraEquipment.getComponentType());
         if (storageComp == null) return;
 
-        handleEquipChange(ref, store, change.commands(), storageComp, uuidComp.getUuid().toString());
+        handleEquipChange(storageComp, uuidComp.getUuid().toString());
     }
 
     @Override
     @Nullable
     public ModelAttachment attachment(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store,
                                       @Nonnull ItemStack equipped) {
-        return resolveVisual(equipped.getItemId());
+        UUIDComponent uuid = store.getComponent(ref, UUIDComponent.getComponentType());
+        return resolveVisual(equipped.getItemId(), uuid == null || HatLightSystem.isLit(uuid.getUuid()));
     }
 
     private void handleEquipChange(
-            @Nonnull Ref<EntityStore> ref,
-            @Nonnull Store<EntityStore> store,
-            @Nonnull CommandBuffer<EntityStore> commandBuffer,
             @Nonnull ExtraEquipment storageComp,
             @Nonnull String playerUuid) {
         if (!PROCESSING_EQUIP.add(playerUuid)) return;
@@ -82,7 +69,6 @@ public final class HatArmorListener implements EquipmentManager.Listener {
             if (currentEquipped != null) {
                 String currentInstanceId = HatItemFactory.getInstanceId(currentEquipped);
                 if (currentInstanceId != null && currentInstanceId.equals(lastInstanceId)) {
-                    updateDynamicLight(ref, commandBuffer, store, currentEquipped);
                     return;
                 }
 
@@ -93,13 +79,11 @@ public final class HatArmorListener implements EquipmentManager.Listener {
                 currentEquipped = ensureInstanceId(currentEquipped, storageComp.getInventory());
                 String newInstanceId = HatItemFactory.getInstanceId(currentEquipped);
                 LAST_KNOWN_EQUIPPED.put(playerUuid, newInstanceId);
-                updateDynamicLight(ref, commandBuffer, store, currentEquipped);
             } else {
                 if (lastInstanceId == null) return;
 
                 clearEquippedFlag(storageComp, lastInstanceId);
                 LAST_KNOWN_EQUIPPED.remove(playerUuid);
-                removeDynamicLight(ref, commandBuffer);
             }
         } finally {
             PROCESSING_EQUIP.remove(playerUuid);
@@ -137,61 +121,13 @@ public final class HatArmorListener implements EquipmentManager.Listener {
         return item;
     }
 
-    private static void updateDynamicLight(
-            @Nonnull Ref<EntityStore> ref,
-            @Nonnull CommandBuffer<EntityStore> commandBuffer,
-            @Nonnull Store<EntityStore> store,
-            @Nonnull ItemStack equippedItem) {
-        ColorLight light = resolveLight(equippedItem.getItemId());
-        if (light == null) {
-            removeDynamicLight(ref, commandBuffer);
-            return;
-        }
-
-        DynamicLight existing = commandBuffer.getComponent(ref, DynamicLight.getComponentType());
-        if (existing != null) {
-            existing.setColorLight(light);
-            queueDynamicLightUpdate(ref, store, light);
-        } else {
-            commandBuffer.putComponent(ref, DynamicLight.getComponentType(), new DynamicLight(light));
-        }
-    }
-
-    private static void removeDynamicLight(
-            @Nonnull Ref<EntityStore> ref,
-            @Nonnull CommandBuffer<EntityStore> commandBuffer) {
-        if (commandBuffer.getComponent(ref, DynamicLight.getComponentType()) != null) {
-            commandBuffer.removeComponent(ref, DynamicLight.getComponentType());
-        }
-    }
-
-    private static void queueDynamicLightUpdate(
-            @Nonnull Ref<EntityStore> ref,
-            @Nonnull Store<EntityStore> store,
-            @Nonnull ColorLight light) {
-        EntityTrackerSystems.Visible visible = store.getComponent(ref, EntityTrackerSystems.Visible.getComponentType());
-        if (visible == null) return;
-
-        DynamicLightUpdate update = new DynamicLightUpdate(light);
-        for (EntityTrackerSystems.EntityViewer viewer : visible.visibleTo.values()) {
-            viewer.queueUpdate(ref, update);
-        }
-    }
-
     @Nullable
-    private static ModelAttachment resolveVisual(@Nullable String itemId) {
+    private static ModelAttachment resolveVisual(@Nullable String itemId, boolean lit) {
         if (itemId == null) return null;
         HatEntry entry = HatRegistry.getByItem(itemId);
         if (entry == null) return null;
-        return new ModelAttachment(entry.modelPath(), entry.texturePath(), null, null, 1.0);
-    }
-
-    @Nullable
-    private static ColorLight resolveLight(@Nullable String itemId) {
-        if (itemId == null) return null;
-        HatEntry entry = HatRegistry.getByItem(itemId);
-        if (entry == null) return null;
-        return entry.dynamicLight();
+        String texture = lit || entry.unlitTexturePath() == null ? entry.texturePath() : entry.unlitTexturePath();
+        return new ModelAttachment(entry.modelPath(), texture, null, null, 1.0);
     }
 
     private static boolean isHat(@Nullable ItemStack stack) {

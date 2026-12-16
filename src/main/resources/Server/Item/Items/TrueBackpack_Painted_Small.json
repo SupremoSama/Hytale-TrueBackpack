@@ -1,0 +1,97 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.TrueBackpack_Painted_Small.name"
+  },
+  "PlayerAnimationsId": "Item",
+  "Icon": "Icons/ItemsGenerated/Utility_Leather_Backpack.png",
+  "BlockType": {
+    "BlockParticleSetId": "Snow",
+    "BlockSoundSetId": "Cloth",
+    "CustomModel": "Items/Blocks/Painted_Backpack_Block.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Items/Blocks/Painted_Backpack_Block.png",
+        "Weight": 1
+      }
+    ],
+    "DrawType": "Model",
+    "Flags": {
+      "IsUsable": true
+    },
+    "HitboxType": "Potion",
+    "Material": "Empty",
+    "Opacity": "Transparent",
+    "ParticleColor": "#7a3d27",
+    "BlockEntity": {
+      "Components": {
+        "ItemContainerBlock": {
+          "Capacity": 9
+        },
+        "BackpackContainerState": {
+          "BackpackBlockId": "TrueBackpack_Chest_Small"
+        }
+      }
+    },
+    "State": {
+      "Definitions": {
+        "CloseWindow": {
+          "InteractionSoundEventId": "SFX_Cloth_Hit"
+        },
+        "OpenWindow": {
+          "InteractionSoundEventId": "SFX_Cloth_Hit"
+        }
+      }
+    },
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "VariantRotation": "NESW",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "TrueBackpack_OpenPlaced"
+          }
+        ]
+      }
+    },
+    "CustomModelScale": 0.5,
+    "SupportDropType": "Destroy",
+    "Gathering": {
+      "Soft": {
+        "DropList": {}
+      }
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Backpack"
+    ]
+  },
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -12
+    ]
+  },
+  "ItemSoundSetId": "ISS_Armor_Cloth",
+  "MaxStack": 1,
+  "Interactions": {
+    "Primary": "Block_Primary",
+    "Secondary": "Block_Secondary"
+  },
+  "Quality": "Template"
+}
