@@ -31,6 +31,11 @@ import java.util.Set;
  * and the mod's player animations (backpack_motion.json, merged in by BackpackMotion) move that node as the player
  * walks, runs, jumps and falls. tools/motion/build_belt_motion.py simulates those tracks.
  * <p>
+ * Only the root is a "piece" ({@code shape.settings.isPiece}): the client sits a piece on the node of the same name
+ * that the player already has (the bone), and leaves a piece with no such node out of the animations, logging
+ * "Couldn't find attachment target". So every other node, the swing and slot nodes and the tool's own locators
+ * (its {@code Origin_Projectile} is a piece in the hand), is made a plain node, as the backpacks' moving parts are.
+ * <p>
  * The root takes the bone's offset as the game's own clothes give it ({@link #BONE_OFFSETS}), so the belt's worn
  * model and the tools share one frame on each bone.
  */
@@ -105,6 +110,7 @@ public final class BeltModelBuilder {
             for (JsonElement child : rootChildren) {
                 JsonObject copy = child.getAsJsonObject().deepCopy();
                 scale(copy, placement.scale());
+                notPieces(copy);
                 children.add(copy);
             }
         }
@@ -142,6 +148,8 @@ public final class BeltModelBuilder {
         }
 
         JsonObject root = node(rootId, placement.bone(), shapeTemplate);
+        // The root alone sits on the player's bone of its name.
+        root.getAsJsonObject("shape").getAsJsonObject("settings").addProperty("isPiece", true);
         root.add("position", vector(0, 0, 0));
         root.add("orientation", quaternion(0, 0, 0, 1));
         double[] offset = BONE_OFFSETS.getOrDefault(placement.bone(), new double[]{0, 0, 0});
@@ -167,8 +175,23 @@ public final class BeltModelBuilder {
         shape.add("offset", vector(0, 0, 0));
         shape.add("stretch", vector(1, 1, 1));
         if (!shape.has("textureLayout")) shape.add("textureLayout", new JsonObject());
+        setPiece(shape, false);
         node.add("shape", shape);
         return node;
+    }
+
+    /** Makes a node and everything under it plain nodes, which the client animates by name (see the class notes). */
+    private static void notPieces(JsonObject node) {
+        if (node.has("shape") && node.get("shape").isJsonObject()) setPiece(node.getAsJsonObject("shape"), false);
+        JsonArray children = node.getAsJsonArray("children");
+        if (children != null) for (JsonElement child : children) notPieces(child.getAsJsonObject());
+    }
+
+    private static void setPiece(JsonObject shape, boolean piece) {
+        JsonObject settings = shape.has("settings") && shape.get("settings").isJsonObject()
+                ? shape.getAsJsonObject("settings") : new JsonObject();
+        settings.addProperty("isPiece", piece);
+        shape.add("settings", settings);
     }
 
     /** Prefixes the names of a node and everything under it, adding a number where a name repeats. */

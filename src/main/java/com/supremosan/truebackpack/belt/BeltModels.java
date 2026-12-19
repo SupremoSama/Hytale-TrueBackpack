@@ -41,7 +41,7 @@ public final class BeltModels {
     private static final String PACK = "TrueBackpack";
     private static final String FOLDER = "Items/TrueBackpack/Belt/";
     /** Changes the generated names whenever the builder's output changes, so no client keeps an old copy. */
-    private static final String BUILDER_VERSION = "4";
+    private static final String BUILDER_VERSION = "5";
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
 
     /** Generated model name to asset. */

@@ -162,8 +162,6 @@ public class TrueBackpack extends JavaPlugin {
 
         int moving = com.supremosan.truebackpack.system.BackpackMotion.register();
         LOGGER.atInfo().log("[TrueBackpack] Backpack motion added to %s player animations", moving);
-        int held = com.supremosan.truebackpack.system.BackpackMotion.registerHeldItems(this);
-        LOGGER.atInfo().log("[TrueBackpack] Belt tool swing added to %s held item animations", held);
 
         LOGGER.atInfo().log("[TrueBackpack] Ready");
     }
