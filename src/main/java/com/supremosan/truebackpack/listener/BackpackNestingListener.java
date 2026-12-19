@@ -15,7 +15,7 @@ import com.supremosan.truebackpack.TrueBackpack;
 import com.supremosan.truebackpack.registries.BackpackRegistry;
 import com.supremosan.truebackpack.registries.BackpackRegistry.BackpackEntry;
 import com.supremosan.truebackpack.registries.BackpackRegistry.HelipackConfig;
-import com.supremosan.truebackpack.util.BackpackReturnUtil;
+import com.supremosan.custominventory.api.PlayerItems;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -75,7 +75,7 @@ public class BackpackNestingListener extends EntityEventSystem<EntityStore, Inve
             if (!rejected) continue;
 
             backpackContainer.setItemStackForSlot(slot, ItemStack.EMPTY, false);
-            BackpackReturnUtil.giveBack(ref, item, commandBuffer);
+            PlayerItems.giveBack(ref, item, commandBuffer);
         }
     }
 

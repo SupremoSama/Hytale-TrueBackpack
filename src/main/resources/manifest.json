@@ -13,9 +13,7 @@
   "Dependencies": {
     "SupremoSama:CustomInventory": ">=0.1.0"
   },
-  "OptionalDependencies": {
-    "Hytale:BuilderTools": "*"
-  },
+  "OptionalDependencies": {},
   "DisabledByDefault": false,
   "IncludesAssetPack": true,
   "Main": "${plugin_main_entrypoint}"

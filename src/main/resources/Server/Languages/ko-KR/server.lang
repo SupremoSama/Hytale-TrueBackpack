@@ -7,7 +7,6 @@ truebackpack.items.Utility_Leather_Big_Backpack.name=대형 배낭
 truebackpack.items.Utility_Leather_Extra_Big_Backpack.name=특대형 배낭
 truebackpack.items.TrueBackpack_Style_Apprentice.name=견습생 배낭
 truebackpack.items.TrueBackpack_Style_Master.name=장인 배낭
-truebackpack.items.Utility_Torch_Bandana.name=횃불 두건
 truebackpack.tooltip.title=배낭
 truebackpack.tooltip.empty=비어 있음
 truebackpack.tooltip.equipped=장착됨

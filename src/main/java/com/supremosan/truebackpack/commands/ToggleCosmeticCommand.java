@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.supremosan.truebackpack.listener.QuiverListener;
 import com.supremosan.truebackpack.cosmetic.CosmeticPreferenceUtils;
-import com.supremosan.truebackpack.util.I18nHelper;
+import com.supremosan.custominventory.api.I18nHelper;
 
 import javax.annotation.Nonnull;
 

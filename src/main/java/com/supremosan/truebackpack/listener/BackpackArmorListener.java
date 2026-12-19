@@ -24,7 +24,7 @@ import com.supremosan.truebackpack.registries.BackpackRegistry;
 import com.supremosan.truebackpack.registries.BackpackRegistry.BackpackEntry;
 import com.supremosan.truebackpack.registries.BackpackRegistry.HelipackConfig;
 import com.supremosan.truebackpack.ui.BackpackUIUpdater;
-import com.supremosan.truebackpack.util.BackpackReturnUtil;
+import com.supremosan.custominventory.api.PlayerItems;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 
 import javax.annotation.Nonnull;
@@ -299,7 +299,7 @@ public class BackpackArmorListener extends EntityEventSystem<EntityStore, Invent
         }
 
         for (ItemStack nested : nestedBackpacks) {
-            BackpackReturnUtil.giveBack(ref, BackpackItemFactory.setEquipped(nested, false), store);
+            PlayerItems.giveBack(ref, BackpackItemFactory.setEquipped(nested, false), store);
         }
     }
 

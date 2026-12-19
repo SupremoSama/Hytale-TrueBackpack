@@ -21,7 +21,7 @@ import com.supremosan.truebackpack.registries.BackpackRegistry;
 import com.supremosan.truebackpack.util.BlockPlacementUtil;
 import com.supremosan.truebackpack.util.BackpackPaintService;
 import com.supremosan.truebackpack.util.BackpackProgression;
-import com.supremosan.truebackpack.util.I18nHelper;
+import com.supremosan.custominventory.api.I18nHelper;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

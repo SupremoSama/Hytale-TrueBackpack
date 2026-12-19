@@ -7,7 +7,6 @@ truebackpack.items.Utility_Leather_Big_Backpack.name=大型背包
 truebackpack.items.Utility_Leather_Extra_Big_Backpack.name=超大背包
 truebackpack.items.TrueBackpack_Style_Apprentice.name=學徒背包
 truebackpack.items.TrueBackpack_Style_Master.name=大師背包
-truebackpack.items.Utility_Torch_Bandana.name=火把頭巾
 truebackpack.tooltip.title=背包
 truebackpack.tooltip.empty=空
 truebackpack.tooltip.equipped=已裝備

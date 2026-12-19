@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.inventory.transaction.Transaction;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.supremosan.truebackpack.TrueBackpack;
 import com.supremosan.truebackpack.registries.BackpackRegistry;
-import com.supremosan.truebackpack.registries.HatRegistry;
+import com.supremosan.custominventory.api.ExtraEquipment;
 import com.supremosan.truebackpack.util.SortPinUtil;
 
 import javax.annotation.Nonnull;
@@ -88,7 +88,8 @@ public class SortPinListener extends EntityEventSystem<EntityStore, InventoryCha
 
     private static int pinSlot(@Nonnull ItemStack item) {
         if (BackpackRegistry.isBackpack(item.getItemId())) return BACKPACK_SLOT;
-        if (HatRegistry.isHat(item.getItemId())) return HAT_SLOT;
+        // A hat is whatever the hat slot takes, so this needs no hat mod and pins nothing without one.
+        if (ExtraEquipment.accepts(ExtraEquipment.HAT, item)) return HAT_SLOT;
         return -1;
     }
 

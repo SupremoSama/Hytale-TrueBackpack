@@ -5,7 +5,7 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
 import com.supremosan.truebackpack.factory.BackpackItemFactory;
 import com.supremosan.truebackpack.registries.BackpackRegistry;
-import com.supremosan.truebackpack.util.I18nHelper;
+import com.supremosan.custominventory.api.I18nHelper;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

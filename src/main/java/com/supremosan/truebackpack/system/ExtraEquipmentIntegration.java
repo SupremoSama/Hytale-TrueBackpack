@@ -13,9 +13,7 @@ import com.supremosan.custominventory.api.InventoryRegistry;
 import com.supremosan.truebackpack.TrueBackpack;
 import com.supremosan.truebackpack.cosmetic.CosmeticPreferenceUtils;
 import com.supremosan.truebackpack.listener.BackpackArmorListener;
-import com.supremosan.truebackpack.listener.HatArmorListener;
 import com.supremosan.truebackpack.registries.BackpackRegistry;
-import com.supremosan.truebackpack.registries.HatRegistry;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -25,11 +23,8 @@ public final class ExtraEquipmentIntegration {
 
     private ExtraEquipmentIntegration() { }
     public static void register(TrueBackpack plugin) {
-        ExtraEquipment.registerItems(ExtraEquipment.HAT, item -> HatRegistry.isHat(item.getItemId()));
         ExtraEquipment.registerItems(ExtraEquipment.BACKPACK, item -> BackpackRegistry.isBackpack(item.getItemId()));
-        REGISTRATIONS.add(EquipmentManager.addListener(ExtraEquipment.HAT, HatArmorListener.INSTANCE));
         REGISTRATIONS.add(EquipmentManager.addListener(ExtraEquipment.BACKPACK, BackpackArmorListener.SLOT_LISTENER));
-        REGISTRATIONS.addAll(com.supremosan.truebackpack.belt.ToolBelt.register(plugin));
         plugin.getEntityStoreRegistry().registerSystem(new ClearUnequippedFlags());
         plugin.getEventRegistry().registerGlobal(PlayerReadyEvent.class, event -> {
             var ref = event.getPlayerRef();
@@ -57,8 +52,6 @@ public final class ExtraEquipmentIntegration {
                 if (ItemStack.isEmpty(item)) continue;
                 if (BackpackRegistry.isBackpack(item.getItemId()) && com.supremosan.truebackpack.factory.BackpackItemFactory.isEquipped(item))
                     container.setItemStackForSlot(slot, com.supremosan.truebackpack.factory.BackpackItemFactory.setEquipped(item, false));
-                else if (HatRegistry.isHat(item.getItemId()) && com.supremosan.truebackpack.factory.HatItemFactory.isEquipped(item))
-                    container.setItemStackForSlot(slot, com.supremosan.truebackpack.factory.HatItemFactory.setEquipped(item, false));
             }
         }
     }
@@ -66,15 +59,14 @@ public final class ExtraEquipmentIntegration {
     private static void initialize(Ref<EntityStore> ref, Store<EntityStore> store) {
         if (!ref.isValid() || ref.getStore() != store) return;
         var equipment = ExtraEquipment.ensure(ref, store);
-        if (!equipment.isLegacyTrueBackpackMigrated()) {
+        // Older versions kept the backpack in armor slot 1 or storage slot 0. The hat mod moves the hat out of
+        // storage slot 1 itself.
+        if (!equipment.isLegacyMigrated(ExtraEquipment.BACKPACK)) {
             var armor = store.getComponent(ref, InventoryComponent.Armor.getComponentType());
             var storage = store.getComponent(ref, InventoryComponent.Storage.getComponentType());
             if (armor != null) migrate(armor.getInventory(), (short) 1, equipment, ExtraEquipment.BACKPACK);
-            if (storage != null) {
-                migrate(storage.getInventory(), (short) 0, equipment, ExtraEquipment.BACKPACK);
-                migrate(storage.getInventory(), (short) 1, equipment, ExtraEquipment.HAT);
-            }
-            equipment.markLegacyTrueBackpackMigrated();
+            if (storage != null) migrate(storage.getInventory(), (short) 0, equipment, ExtraEquipment.BACKPACK);
+            equipment.markLegacyMigrated(ExtraEquipment.BACKPACK);
         }
         CosmeticPreferenceUtils.migrateEquipmentVisibility(store, ref);
     }

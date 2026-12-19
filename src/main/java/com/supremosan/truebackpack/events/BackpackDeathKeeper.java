@@ -8,7 +8,7 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.supremosan.truebackpack.config.ConfigHelper;
-import com.supremosan.truebackpack.util.BackpackReturnUtil;
+import com.supremosan.custominventory.api.PlayerItems;
 import org.bson.BsonArray;
 import org.bson.BsonDocument;
 import org.bson.BsonInt32;
@@ -76,7 +76,7 @@ public final class BackpackDeathKeeper {
                     && container.setItemStackForSlot(k.slot(), k.item()).succeeded()) {
                 continue;
             }
-            BackpackReturnUtil.giveBack(ref, k.item(), accessor);
+            PlayerItems.giveBack(ref, k.item(), accessor);
         }
     }
 
