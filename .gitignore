@@ -35,3 +35,9 @@ build/
 /run/
 /run-compatibility/
 /.vs
+CHANGELOG.md
+
+### Python ###
+*.py
+*.pyc
+__pycache__/

@@ -3,91 +3,40 @@
     {
       "id": "1",
       "name": "Bag01",
-      "position": {
-        "x": 0,
-        "y": 29.96175,
-        "z": 1
-      },
-      "orientation": {
-        "x": 0,
-        "y": -1,
-        "z": 0,
-        "w": 0
-      },
+      "position": {"x": 0, "y": 29.96175, "z": 1},
+      "orientation": {"x": 0, "y": 1, "z": 0, "w": 0},
       "shape": {
         "type": "box",
-        "offset": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "stretch": {
-          "x": 1,
-          "y": 1,
-          "z": 1
-        },
+        "offset": {"x": 0, "y": 0, "z": 0},
+        "stretch": {"x": 1, "y": 1, "z": 1},
         "settings": {
           "isPiece": false,
-          "size": {
-            "x": 57,
-            "y": 60,
-            "z": 44
-          }
+          "size": {"x": 57, "y": 60, "z": 44}
         },
         "textureLayout": {
           "back": {
-            "offset": {
-              "x": 114,
-              "y": 84
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
+            "offset": {"x": 114, "y": 84},
+            "mirror": {"x": false, "y": false},
             "angle": 0
           },
           "right": {
-            "offset": {
-              "x": 57,
-              "y": 44
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
+            "offset": {"x": 57, "y": 44},
+            "mirror": {"x": false, "y": false},
             "angle": 0
           },
           "front": {
-            "offset": {
-              "x": 0,
-              "y": 44
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
+            "offset": {"x": 0, "y": 44},
+            "mirror": {"x": false, "y": false},
             "angle": 0
           },
           "left": {
-            "offset": {
-              "x": 101,
-              "y": 44
-            },
-            "mirror": {
-              "x": true,
-              "y": false
-            },
+            "offset": {"x": 101, "y": 44},
+            "mirror": {"x": true, "y": false},
             "angle": 0
           },
           "bottom": {
-            "offset": {
-              "x": 0,
-              "y": 60
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
+            "offset": {"x": 0, "y": 60},
+            "mirror": {"x": false, "y": false},
             "angle": 0
           }
         },
@@ -100,29 +49,12 @@
         {
           "id": "2",
           "name": "Lid",
-          "position": {
-            "x": 0,
-            "y": 30,
-            "z": 22
-          },
-          "orientation": {
-            "x": -0.47521,
-            "y": 0,
-            "z": 0,
-            "w": 0.87987
-          },
+          "position": {"x": 0, "y": 30, "z": 22},
+          "orientation": {"x": -0.47521, "y": 0, "z": 0, "w": 0.87987},
           "shape": {
             "type": "none",
-            "offset": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "stretch": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
+            "offset": {"x": 0, "y": 0, "z": 0},
+            "stretch": {"x": 1, "y": 1, "z": 1},
             "settings": {
               "isPiece": false
             },
@@ -136,48 +68,22 @@
             {
               "id": "3",
               "name": "Closing--C1",
-              "position": {
-                "x": 0,
-                "y": 13.9214,
-                "z": -0.09367
-              },
-              "orientation": {
-                "x": -0.2882,
-                "y": 0,
-                "z": 0,
-                "w": 0.95757
-              },
+              "position": {"x": 0, "y": 13.9214, "z": -0.09367},
+              "orientation": {"x": -0.2882, "y": 0, "z": 0, "w": 0.95757},
               "shape": {
                 "type": "quad",
-                "offset": {
-                  "x": 0,
-                  "y": 3.10999,
-                  "z": -7.16838
-                },
-                "stretch": {
-                  "x": 1,
-                  "y": 1,
-                  "z": 1
-                },
+                "offset": {"x": 0, "y": 3.10999, "z": -7.16838},
+                "stretch": {"x": 1, "y": 1, "z": 1},
                 "settings": {
                   "isPiece": false,
-                  "size": {
-                    "x": 57,
-                    "y": 28
-                  },
+                  "size": {"x": 57, "y": 28},
                   "normal": "+Z",
                   "isStaticBox": true
                 },
                 "textureLayout": {
                   "front": {
-                    "offset": {
-                      "x": 114,
-                      "y": 56
-                    },
-                    "mirror": {
-                      "x": false,
-                      "y": false
-                    },
+                    "offset": {"x": 114, "y": 56},
+                    "mirror": {"x": false, "y": false},
                     "angle": 0
                   }
                 },
@@ -185,35 +91,17 @@
                 "visible": true,
                 "doubleSided": true,
                 "shadingMode": "flat"
-              },
-              "children": []
+              }
             },
             {
               "id": "4",
               "name": "Lid front",
-              "position": {
-                "x": 0,
-                "y": 27.9214,
-                "z": -0.09367
-              },
-              "orientation": {
-                "x": -0.56832,
-                "y": 0,
-                "z": 0,
-                "w": 0.82281
-              },
+              "position": {"x": 0, "y": 27.9214, "z": -0.09367},
+              "orientation": {"x": -0.56832, "y": 0, "z": 0, "w": 0.82281},
               "shape": {
                 "type": "none",
-                "offset": {
-                  "x": 0,
-                  "y": 0,
-                  "z": 0
-                },
-                "stretch": {
-                  "x": 1,
-                  "y": 1,
-                  "z": 1
-                },
+                "offset": {"x": 0, "y": 0, "z": 0},
+                "stretch": {"x": 1, "y": 1, "z": 1},
                 "settings": {
                   "isPiece": false
                 },
@@ -227,48 +115,22 @@
                 {
                   "id": "5",
                   "name": "Closing02--C1",
-                  "position": {
-                    "x": 0,
-                    "y": 14,
-                    "z": 0
-                  },
-                  "orientation": {
-                    "x": 0.30071,
-                    "y": 0,
-                    "z": 0,
-                    "w": 0.95372
-                  },
+                  "position": {"x": 0, "y": 14, "z": 0},
+                  "orientation": {"x": 0.30071, "y": 0, "z": 0, "w": 0.95372},
                   "shape": {
                     "type": "quad",
-                    "offset": {
-                      "x": 0,
-                      "y": -3.82312,
-                      "z": -6.70758
-                    },
-                    "stretch": {
-                      "x": 1,
-                      "y": 1,
-                      "z": 1
-                    },
+                    "offset": {"x": 0, "y": -3.82312, "z": -6.70758},
+                    "stretch": {"x": 1, "y": 1, "z": 1},
                     "settings": {
                       "isPiece": false,
-                      "size": {
-                        "x": 57,
-                        "y": 28
-                      },
+                      "size": {"x": 57, "y": 28},
                       "normal": "+Z",
                       "isStaticBox": true
                     },
                     "textureLayout": {
                       "front": {
-                        "offset": {
-                          "x": 114,
-                          "y": 28
-                        },
-                        "mirror": {
-                          "x": false,
-                          "y": false
-                        },
+                        "offset": {"x": 114, "y": 28},
+                        "mirror": {"x": false, "y": false},
                         "angle": 0
                       }
                     },
@@ -276,53 +138,26 @@
                     "visible": true,
                     "doubleSided": true,
                     "shadingMode": "flat"
-                  },
-                  "children": []
+                  }
                 },
                 {
                   "id": "6",
                   "name": "Lid flap",
-                  "position": {
-                    "x": 0,
-                    "y": 28,
-                    "z": 0
-                  },
-                  "orientation": {
-                    "x": -0.42262,
-                    "y": 0,
-                    "z": 0,
-                    "w": 0.90631
-                  },
+                  "position": {"x": 0, "y": 28, "z": 0},
+                  "orientation": {"x": -0.42262, "y": 0, "z": 0, "w": 0.90631},
                   "shape": {
                     "type": "quad",
-                    "offset": {
-                      "x": 0,
-                      "y": 14,
-                      "z": 0
-                    },
-                    "stretch": {
-                      "x": 1,
-                      "y": 1,
-                      "z": 1
-                    },
+                    "offset": {"x": 0, "y": 12.575, "z": -1.175},
+                    "stretch": {"x": 1, "y": 1, "z": 1},
                     "settings": {
                       "isPiece": false,
-                      "size": {
-                        "x": 57,
-                        "y": 28
-                      },
+                      "size": {"x": 57, "y": 28},
                       "normal": "+Z"
                     },
                     "textureLayout": {
                       "front": {
-                        "offset": {
-                          "x": 114,
-                          "y": 0
-                        },
-                        "mirror": {
-                          "x": false,
-                          "y": false
-                        },
+                        "offset": {"x": 114, "y": 0},
+                        "mirror": {"x": false, "y": false},
                         "angle": 0
                       }
                     },
@@ -330,8 +165,7 @@
                     "visible": true,
                     "doubleSided": true,
                     "shadingMode": "flat"
-                  },
-                  "children": []
+                  }
                 }
               ]
             }
@@ -340,91 +174,40 @@
         {
           "id": "7",
           "name": "Pocket",
-          "position": {
-            "x": -28.14326,
-            "y": -5.36249,
-            "z": -2
-          },
-          "orientation": {
-            "x": 0,
-            "y": 0,
-            "z": 0.08716,
-            "w": 0.99619
-          },
+          "position": {"x": -28.14326, "y": -5.36249, "z": -2},
+          "orientation": {"x": 0, "y": 0, "z": 0.08716, "w": 0.99619},
           "shape": {
             "type": "box",
-            "offset": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "stretch": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
+            "offset": {"x": 0, "y": 0, "z": 0},
+            "stretch": {"x": 1, "y": 1, "z": 1},
             "settings": {
               "isPiece": false,
-              "size": {
-                "x": 14,
-                "y": 18,
-                "z": 25
-              }
+              "size": {"x": 14, "y": 18, "z": 25}
             },
             "textureLayout": {
               "back": {
-                "offset": {
-                  "x": 62,
-                  "y": 79
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 62, "y": 79},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               },
               "front": {
-                "offset": {
-                  "x": 76,
-                  "y": 79
-                },
-                "mirror": {
-                  "x": true,
-                  "y": false
-                },
+                "offset": {"x": 76, "y": 79},
+                "mirror": {"x": true, "y": false},
                 "angle": 0
               },
               "left": {
-                "offset": {
-                  "x": 69,
-                  "y": 79
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 69, "y": 79},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               },
               "top": {
-                "offset": {
-                  "x": 164,
-                  "y": 178
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 90
+                "offset": {"x": 164, "y": 178},
+                "mirror": {"x": true, "y": true},
+                "angle": 270
               },
               "bottom": {
-                "offset": {
-                  "x": 108,
-                  "y": 54
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 0, "y": 60},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               }
             },
@@ -432,35 +215,17 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "flat"
-          },
-          "children": []
+          }
         },
         {
           "id": "8",
           "name": "Pocket2",
-          "position": {
-            "x": 39.85674,
-            "y": -5.36249,
-            "z": -2
-          },
-          "orientation": {
-            "x": 0,
-            "y": 0,
-            "z": 0.08716,
-            "w": 0.99619
-          },
+          "position": {"x": 39.85674, "y": -5.36249, "z": -2},
+          "orientation": {"x": 0, "y": 0, "z": 0.08716, "w": 0.99619},
           "shape": {
             "type": "none",
-            "offset": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "stretch": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
+            "offset": {"x": 0, "y": 0, "z": 0},
+            "stretch": {"x": 1, "y": 1, "z": 1},
             "settings": {
               "isPiece": false
             },
@@ -474,92 +239,41 @@
             {
               "id": "9",
               "name": "Pocket--C1",
-              "position": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "orientation": {
-                "x": -0.25882,
-                "y": -0.96593,
-                "z": 0,
-                "w": 0
-              },
+              "position": {"x": 0, "y": 0, "z": 0},
+              "orientation": {"x": -0.25882, "y": -0.96593, "z": 0, "w": 0},
               "shape": {
                 "type": "box",
-                "offset": {
-                  "x": 11.27631,
-                  "y": -4.10424,
-                  "z": 0
-                },
-                "stretch": {
-                  "x": 1,
-                  "y": 1,
-                  "z": 1
-                },
+                "offset": {"x": 11.27631, "y": -4.10424, "z": 0},
+                "stretch": {"x": 1, "y": 1, "z": 1},
                 "settings": {
                   "isPiece": false,
-                  "size": {
-                    "x": 14,
-                    "y": 18,
-                    "z": 25
-                  },
+                  "size": {"x": 14, "y": 18, "z": 25},
                   "isStaticBox": true
                 },
                 "textureLayout": {
                   "back": {
-                    "offset": {
-                      "x": 62,
-                      "y": 79
-                    },
-                    "mirror": {
-                      "x": false,
-                      "y": false
-                    },
+                    "offset": {"x": 62, "y": 79},
+                    "mirror": {"x": false, "y": false},
                     "angle": 0
                   },
                   "front": {
-                    "offset": {
-                      "x": 76,
-                      "y": 79
-                    },
-                    "mirror": {
-                      "x": true,
-                      "y": false
-                    },
+                    "offset": {"x": 76, "y": 79},
+                    "mirror": {"x": true, "y": false},
                     "angle": 0
                   },
                   "left": {
-                    "offset": {
-                      "x": 69,
-                      "y": 79
-                    },
-                    "mirror": {
-                      "x": false,
-                      "y": false
-                    },
+                    "offset": {"x": 69, "y": 79},
+                    "mirror": {"x": false, "y": false},
                     "angle": 0
                   },
                   "top": {
-                    "offset": {
-                      "x": 164,
-                      "y": 178
-                    },
-                    "mirror": {
-                      "x": false,
-                      "y": false
-                    },
-                    "angle": 90
+                    "offset": {"x": 164, "y": 178},
+                    "mirror": {"x": true, "y": true},
+                    "angle": 270
                   },
                   "bottom": {
-                    "offset": {
-                      "x": 108,
-                      "y": 54
-                    },
-                    "mirror": {
-                      "x": false,
-                      "y": false
-                    },
+                    "offset": {"x": 0, "y": 60},
+                    "mirror": {"x": false, "y": false},
                     "angle": 0
                   }
                 },
@@ -567,153 +281,27 @@
                 "visible": true,
                 "doubleSided": false,
                 "shadingMode": "flat"
-              },
-              "children": []
+              }
             }
           ]
         },
         {
           "id": "10",
-          "name": "Lining",
-          "position": {
-            "x": 0,
-            "y": 17.0,
-            "z": 0
-          },
-          "orientation": {
-            "x": 0,
-            "y": 0,
-            "z": 0,
-            "w": 1
-          },
+          "name": "Top",
+          "position": {"x": 0, "y": 29.5, "z": -21},
+          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
           "shape": {
             "type": "box",
-            "offset": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "stretch": {
-              "x": 1,
-              "y": 1,
-              "z": -1
-            },
+            "offset": {"x": 0, "y": 0, "z": 21},
+            "stretch": {"x": 1, "y": 1, "z": 1},
             "settings": {
               "isPiece": false,
-              "size": {
-                "x": 53,
-                "y": 26,
-                "z": 40
-              }
-            },
-            "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 2,
-                  "y": 61
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "back": {
-                "offset": {
-                  "x": 2,
-                  "y": 61
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "left": {
-                "offset": {
-                  "x": 8,
-                  "y": 61
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "right": {
-                "offset": {
-                  "x": 8,
-                  "y": 61
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "bottom": {
-                "offset": {
-                  "x": 2,
-                  "y": 54
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              }
-            },
-            "unwrapMode": "custom",
-            "visible": true,
-            "doubleSided": false,
-            "shadingMode": "standard"
-          },
-          "children": []
-        },
-        {
-          "id": "11",
-          "name": "Rim front",
-          "position": {
-            "x": 0,
-            "y": 29.5,
-            "z": -21.0
-          },
-          "orientation": {
-            "x": 0,
-            "y": 0,
-            "z": 0,
-            "w": 1
-          },
-          "shape": {
-            "type": "box",
-            "offset": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "stretch": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "settings": {
-              "isPiece": false,
-              "size": {
-                "x": 57,
-                "y": 1,
-                "z": 2
-              }
+              "size": {"x": 57, "y": 1, "z": 44}
             },
             "textureLayout": {
               "top": {
-                "offset": {
-                  "x": 0,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 0, "y": 0},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               }
             },
@@ -721,170 +309,7 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          },
-          "children": []
-        },
-        {
-          "id": "12",
-          "name": "Rim back",
-          "position": {
-            "x": 0,
-            "y": 29.5,
-            "z": 21.0
-          },
-          "orientation": {
-            "x": 0,
-            "y": 0,
-            "z": 0,
-            "w": 1
-          },
-          "shape": {
-            "type": "box",
-            "offset": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "stretch": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "settings": {
-              "isPiece": false,
-              "size": {
-                "x": 57,
-                "y": 1,
-                "z": 2
-              }
-            },
-            "textureLayout": {
-              "top": {
-                "offset": {
-                  "x": 0,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              }
-            },
-            "unwrapMode": "custom",
-            "visible": true,
-            "doubleSided": false,
-            "shadingMode": "standard"
-          },
-          "children": []
-        },
-        {
-          "id": "13",
-          "name": "Rim left",
-          "position": {
-            "x": -27.5,
-            "y": 29.5,
-            "z": 0
-          },
-          "orientation": {
-            "x": 0,
-            "y": 0,
-            "z": 0,
-            "w": 1
-          },
-          "shape": {
-            "type": "box",
-            "offset": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "stretch": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "settings": {
-              "isPiece": false,
-              "size": {
-                "x": 2,
-                "y": 1,
-                "z": 40
-              }
-            },
-            "textureLayout": {
-              "top": {
-                "offset": {
-                  "x": 0,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              }
-            },
-            "unwrapMode": "custom",
-            "visible": true,
-            "doubleSided": false,
-            "shadingMode": "standard"
-          },
-          "children": []
-        },
-        {
-          "id": "14",
-          "name": "Rim right",
-          "position": {
-            "x": 27.5,
-            "y": 29.5,
-            "z": 0
-          },
-          "orientation": {
-            "x": 0,
-            "y": 0,
-            "z": 0,
-            "w": 1
-          },
-          "shape": {
-            "type": "box",
-            "offset": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "stretch": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "settings": {
-              "isPiece": false,
-              "size": {
-                "x": 2,
-                "y": 1,
-                "z": 40
-              }
-            },
-            "textureLayout": {
-              "top": {
-                "offset": {
-                  "x": 0,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              }
-            },
-            "unwrapMode": "custom",
-            "visible": true,
-            "doubleSided": false,
-            "shadingMode": "standard"
-          },
-          "children": []
+          }
         }
       ]
     }

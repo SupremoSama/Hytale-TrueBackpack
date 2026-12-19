@@ -29,6 +29,7 @@ public final class ExtraEquipmentIntegration {
         ExtraEquipment.registerItems(ExtraEquipment.BACKPACK, item -> BackpackRegistry.isBackpack(item.getItemId()));
         REGISTRATIONS.add(EquipmentManager.addListener(ExtraEquipment.HAT, HatArmorListener.INSTANCE));
         REGISTRATIONS.add(EquipmentManager.addListener(ExtraEquipment.BACKPACK, BackpackArmorListener.SLOT_LISTENER));
+        REGISTRATIONS.addAll(com.supremosan.truebackpack.belt.ToolBelt.register(plugin));
         plugin.getEntityStoreRegistry().registerSystem(new ClearUnequippedFlags());
         plugin.getEventRegistry().registerGlobal(PlayerReadyEvent.class, event -> {
             var ref = event.getPlayerRef();

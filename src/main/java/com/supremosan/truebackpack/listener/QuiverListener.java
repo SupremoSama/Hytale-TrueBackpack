@@ -35,15 +35,37 @@ public class QuiverListener {
     private static final String ATTACHMENT_SLOT_KEY = "truebackpack:quiver";
     private static final String ARROW_ID_FRAGMENT = "Weapon_Arrow";
 
-    private static final ModelAttachment QUIVER_ATTACHMENT =
-            new ModelAttachment("Items/Back/Quiver.blockymodel", "Items/Back/Quiver_Texture.png", null, null, 1.0);
+    /**
+     * Fewest arrows carried for each arrow drawn in the quiver: 1 shows one arrow, 2-9 two,
+     * 10-19 three, 20-39 four, 40-79 five, 80 or more six. One model per count
+     * (tools/motion/build_quiver_motion.py builds them).
+     */
+    private static final int[] ARROWS_PER_SHOWN = {1, 2, 10, 20, 40, 80};
 
-    private static final ModelAttachment QUIVER_BACKPACK_ATTACHMENT =
-            new ModelAttachment("Items/Quivers/Horizontal_Quiver.blockymodel", "Items/Quivers/Horizontal_Quiver_Texture.png", null, null, 1.0);
+    private static final ModelAttachment[] QUIVER_ATTACHMENTS =
+            quiverModels("Items/Quivers/Back_Quiver", "Items/Back/Quiver_Texture.png");
 
-    private static final Map<String, Boolean> PLAYER_HAS_ARROW = new ConcurrentHashMap<>();
+    private static final ModelAttachment[] QUIVER_BACKPACK_ATTACHMENTS =
+            quiverModels("Items/Quivers/Horizontal_Quiver", "Items/Quivers/Horizontal_Quiver_Texture.png");
+
+    /** Arrows drawn in each player's quiver, 0 when they carry none. */
+    private static final Map<String, Integer> PLAYER_ARROWS_SHOWN = new ConcurrentHashMap<>();
 
     private QuiverListener() {}
+
+    private static ModelAttachment[] quiverModels(@Nonnull String model, @Nonnull String texture) {
+        ModelAttachment[] models = new ModelAttachment[ARROWS_PER_SHOWN.length];
+        for (int i = 0; i < models.length; i++) {
+            models[i] = new ModelAttachment(model + "_" + (i + 1) + ".blockymodel", texture, null, null, 1.0);
+        }
+        return models;
+    }
+
+    static int arrowsShown(int arrowCount) {
+        int shown = 0;
+        while (shown < ARROWS_PER_SHOWN.length && arrowCount >= ARROWS_PER_SHOWN[shown]) shown++;
+        return shown;
+    }
 
     public static void register(@Nonnull TrueBackpack plugin) {
         plugin.getEntityStoreRegistry().registerSystem(new InventoryChangeSystem());
@@ -60,18 +82,18 @@ public class QuiverListener {
         InventoryComponent.Storage storageComp = store.getComponent(ref, InventoryComponent.Storage.getComponentType());
         InventoryComponent.Backpack backpackComp = store.getComponent(ref, InventoryComponent.Backpack.getComponentType());
 
-        boolean hasArrow = hasArrowInInventory(hotbarComp, storageComp, backpackComp);
-        PLAYER_HAS_ARROW.put(playerUuid, hasArrow);
+        int shown = arrowsShown(countArrows(hotbarComp, storageComp, backpackComp));
+        PLAYER_ARROWS_SHOWN.put(playerUuid, shown);
 
-        updateQuiver(playerUuid, store, ref, hasArrow);
+        updateQuiver(playerUuid, store, ref, shown);
     }
 
     private static void onBackpackEquipChange(@Nonnull String playerUuid,
                                               @Nonnull Player player,
                                               @Nonnull Store<EntityStore> store,
                                               @Nonnull Ref<EntityStore> ref) {
-        boolean hasArrow = PLAYER_HAS_ARROW.getOrDefault(playerUuid, false);
-        updateQuiver(playerUuid, store, ref, hasArrow);
+        int shown = PLAYER_ARROWS_SHOWN.getOrDefault(playerUuid, 0);
+        updateQuiver(playerUuid, store, ref, shown);
     }
 
     private static void handleInventoryChange(@Nonnull Ref<EntityStore> ref,
@@ -89,35 +111,34 @@ public class QuiverListener {
         InventoryComponent.Storage storageComp = store.getComponent(ref, InventoryComponent.Storage.getComponentType());
         InventoryComponent.Backpack backpackComp = store.getComponent(ref, InventoryComponent.Backpack.getComponentType());
 
-        boolean hasArrowNow = hasArrowInInventory(hotbarComp, storageComp, backpackComp);
-        boolean hadArrowBefore = PLAYER_HAS_ARROW.getOrDefault(playerUuid, false);
+        int shownNow = arrowsShown(countArrows(hotbarComp, storageComp, backpackComp));
+        int shownBefore = PLAYER_ARROWS_SHOWN.getOrDefault(playerUuid, 0);
 
-        if (hasArrowNow == hadArrowBefore) return;
+        if (shownNow == shownBefore) return;
 
-        PLAYER_HAS_ARROW.put(playerUuid, hasArrowNow);
-        updateQuiver(playerUuid, store, ref, hasArrowNow);
+        PLAYER_ARROWS_SHOWN.put(playerUuid, shownNow);
+        updateQuiver(playerUuid, store, ref, shownNow);
     }
 
     private static void updateQuiver(@Nonnull String playerUuid,
                                      @Nonnull Store<EntityStore> store,
                                      @Nonnull Ref<EntityStore> ref,
-                                     boolean hasArrow) {
+                                     int arrowsShown) {
         boolean visible = CosmeticPreferenceUtils.isQuiverVisible(store, ref);
-        boolean shouldHave = hasArrow && visible;
         UUID uuid = UUID.fromString(playerUuid);
 
-        if (!shouldHave) {
+        if (arrowsShown <= 0 || !visible) {
             PlayerModel.removeAttachment(uuid, ATTACHMENT_SLOT_KEY);
             return;
         }
 
-        ModelAttachment correct = BackpackArmorListener.hasEquippedBackpack(playerUuid)
-                ? QUIVER_BACKPACK_ATTACHMENT
-                : QUIVER_ATTACHMENT;
-        PlayerModel.putAttachment(uuid, ATTACHMENT_SLOT_KEY, correct);
+        ModelAttachment[] models = BackpackArmorListener.hasEquippedBackpack(playerUuid)
+                ? QUIVER_BACKPACK_ATTACHMENTS
+                : QUIVER_ATTACHMENTS;
+        PlayerModel.putAttachment(uuid, ATTACHMENT_SLOT_KEY, models[Math.min(arrowsShown, models.length) - 1]);
     }
 
-    private static boolean hasArrowInInventory(
+    private static int countArrows(
             @Nullable InventoryComponent.Hotbar hotbarComp,
             @Nullable InventoryComponent.Storage storageComp,
             @Nullable InventoryComponent.Backpack backpackComp) {
@@ -127,16 +148,17 @@ public class QuiverListener {
                 backpackComp != null ? backpackComp.getInventory() : null
         };
 
+        int total = 0;
         for (ItemContainer container : containers) {
             if (container == null) continue;
             for (short slot = 0; slot < container.getCapacity(); slot++) {
                 ItemStack stack = container.getItemStack(slot);
                 if (stack == null || stack.isEmpty()) continue;
-                if (stack.getItemId().contains(ARROW_ID_FRAGMENT)) return true;
+                if (stack.getItemId().contains(ARROW_ID_FRAGMENT)) total += stack.getQuantity();
             }
         }
 
-        return false;
+        return total;
     }
 
     public static class InventoryChangeSystem extends EntityEventSystem<EntityStore, InventoryChangeEvent> {
@@ -179,7 +201,7 @@ public class QuiverListener {
             UUIDComponent uuidComp = store.getComponent(ref, UUIDComponent.getComponentType());
             if (uuidComp == null) return;
 
-            PLAYER_HAS_ARROW.remove(uuidComp.getUuid().toString());
+            PLAYER_ARROWS_SHOWN.remove(uuidComp.getUuid().toString());
             PlayerModel.removeAttachment(uuidComp.getUuid(), ATTACHMENT_SLOT_KEY);
         }
 

@@ -940,18 +940,18 @@
                   },
                   "children": [
                     {
-                      "id": "13",
-                      "name": "Flame a",
+                      "id": "tb-torch-fire",
+                      "name": "TB-Torch-Fire",
                       "position": {
                         "x": 0.0,
-                        "y": 0.0,
+                        "y": 0.5,
                         "z": 0.0
                       },
                       "orientation": {
                         "x": 0.0,
-                        "y": 0.38268,
+                        "y": 0.0,
                         "z": 0.0,
-                        "w": 0.92388
+                        "w": 1.0
                       },
                       "shape": {
                         "type": "none",
@@ -974,154 +974,7 @@
                         "doubleSided": false,
                         "shadingMode": "flat"
                       },
-                      "children": [
-                        {
-                          "id": "14",
-                          "name": "TB-Torch-Flame",
-                          "position": {
-                            "x": 0.0,
-                            "y": 0.0,
-                            "z": 0.0
-                          },
-                          "orientation": {
-                            "x": 0.0,
-                            "y": 0.0,
-                            "z": 0.0,
-                            "w": 1.0
-                          },
-                          "shape": {
-                            "type": "quad",
-                            "offset": {
-                              "x": 0.0,
-                              "y": 6.5,
-                              "z": 0.0
-                            },
-                            "stretch": {
-                              "x": 1.0,
-                              "y": 1.0,
-                              "z": 1.0
-                            },
-                            "settings": {
-                              "isPiece": false,
-                              "size": {
-                                "x": 8.0,
-                                "y": 13.0
-                              },
-                              "normal": "+Z"
-                            },
-                            "textureLayout": {
-                              "front": {
-                                "offset": {
-                                  "x": 24,
-                                  "y": 0
-                                },
-                                "mirror": {
-                                  "x": false,
-                                  "y": false
-                                },
-                                "angle": 0
-                              }
-                            },
-                            "unwrapMode": "custom",
-                            "visible": true,
-                            "doubleSided": true,
-                            "shadingMode": "fullbright"
-                          },
-                          "children": []
-                        }
-                      ]
-                    },
-                    {
-                      "id": "15",
-                      "name": "Flame b",
-                      "position": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0
-                      },
-                      "orientation": {
-                        "x": 0.0,
-                        "y": -0.38268,
-                        "z": 0.0,
-                        "w": 0.92388
-                      },
-                      "shape": {
-                        "type": "none",
-                        "offset": {
-                          "x": 0.0,
-                          "y": 0.0,
-                          "z": 0.0
-                        },
-                        "stretch": {
-                          "x": 0.0,
-                          "y": 0.0,
-                          "z": 0.0
-                        },
-                        "settings": {
-                          "isPiece": false
-                        },
-                        "textureLayout": {},
-                        "unwrapMode": "custom",
-                        "visible": true,
-                        "doubleSided": false,
-                        "shadingMode": "flat"
-                      },
-                      "children": [
-                        {
-                          "id": "16",
-                          "name": "TB-Torch-Flame2",
-                          "position": {
-                            "x": 0.0,
-                            "y": 0.0,
-                            "z": 0.0
-                          },
-                          "orientation": {
-                            "x": 0.0,
-                            "y": 0.0,
-                            "z": 0.0,
-                            "w": 1.0
-                          },
-                          "shape": {
-                            "type": "quad",
-                            "offset": {
-                              "x": 0.0,
-                              "y": 6.5,
-                              "z": 0.0
-                            },
-                            "stretch": {
-                              "x": 1.0,
-                              "y": 1.0,
-                              "z": 1.0
-                            },
-                            "settings": {
-                              "isPiece": false,
-                              "size": {
-                                "x": 8.0,
-                                "y": 13.0
-                              },
-                              "normal": "+Z"
-                            },
-                            "textureLayout": {
-                              "front": {
-                                "offset": {
-                                  "x": 24,
-                                  "y": 0
-                                },
-                                "mirror": {
-                                  "x": false,
-                                  "y": false
-                                },
-                                "angle": 0
-                              }
-                            },
-                            "unwrapMode": "custom",
-                            "visible": true,
-                            "doubleSided": true,
-                            "shadingMode": "fullbright"
-                          },
-                          "children": []
-                        }
-                      ]
+                      "children": []
                     }
                   ]
                 }

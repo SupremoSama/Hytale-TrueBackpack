@@ -98,6 +98,7 @@ public class TrueBackpack extends JavaPlugin {
         this.getCommandRegistry().registerCommand(new SetBackpackModelCommand());
         this.getCommandRegistry().registerCommand(new BackpackWorkbenchCommand());
         this.getCommandRegistry().registerCommand(new KeepBackpackOnDeathCommand());
+        this.getCommandRegistry().registerCommand(new com.supremosan.truebackpack.belt.ToolBeltCommand());
 
         this.getEventRegistry().registerGlobal(PlayerReadyEvent.class, event -> {
             var ref = event.getPlayerRef();
@@ -161,6 +162,8 @@ public class TrueBackpack extends JavaPlugin {
 
         int moving = com.supremosan.truebackpack.system.BackpackMotion.register();
         LOGGER.atInfo().log("[TrueBackpack] Backpack motion added to %s player animations", moving);
+        int held = com.supremosan.truebackpack.system.BackpackMotion.registerHeldItems(this);
+        LOGGER.atInfo().log("[TrueBackpack] Belt tool swing added to %s held item animations", held);
 
         LOGGER.atInfo().log("[TrueBackpack] Ready");
     }

@@ -15,6 +15,13 @@ public final class HatConfig {
         public String texture;
         public String unlitTexture;
         public DynamicLightEntry dynamicLight;
+        /**
+         * Light hats only burn while the ambient light (0-15) is below this level.
+         * Missing or 16+ keeps the light always on.
+         */
+        public Integer activationLightLevel;
+        /** Fire drawn on the hat while its light burns. */
+        public FlameEntry flame;
 
         public boolean isValid() {
             return itemId != null && !itemId.isBlank()
@@ -22,6 +29,20 @@ public final class HatConfig {
                     && texture != null && !texture.isBlank()
                     && maxDurability > 0
                     && drainIntervalTicks > 0;
+        }
+    }
+
+    public static final class FlameEntry {
+        /** Particle system id, e.g. "Torch_Bandana_Fire" (the game's torch fire without smoke or sparks). */
+        public String particleSystem;
+        /** Model node the fire sits on. */
+        public String node;
+        public float scale = 1f;
+
+        public boolean isValid() {
+            return particleSystem != null && !particleSystem.isBlank()
+                    && node != null && !node.isBlank()
+                    && scale > 0;
         }
     }
 

@@ -1,6 +1,7 @@
 package com.supremosan.truebackpack.registries;
 
 import com.hypixel.hytale.protocol.ColorLight;
+import com.hypixel.hytale.server.core.asset.type.model.config.ModelParticle;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -17,8 +18,26 @@ public final class HatRegistry {
             @Nonnull String modelPath,
             @Nonnull String texturePath,
             @Nullable String unlitTexturePath,
-            @Nullable ColorLight dynamicLight
+            @Nullable ColorLight dynamicLight,
+            int activationLightLevel,
+            /* Fire put on the player's model while the light burns. */
+            @Nullable ModelParticle flame
     ) {
+        /** Ambient light ceiling (0-15) above which the light stays off; anything above 15 keeps it always on. */
+        public static final int ALWAYS_LIT = 16;
+
+        public HatEntry(
+                @Nonnull String baseItemId,
+                short maxDurability,
+                int drainIntervalTicks,
+                @Nonnull String modelPath,
+                @Nonnull String texturePath,
+                @Nullable String unlitTexturePath,
+                @Nullable ColorLight dynamicLight
+        ) {
+            this(baseItemId, maxDurability, drainIntervalTicks, modelPath, texturePath, unlitTexturePath, dynamicLight, ALWAYS_LIT, null);
+        }
+
         public HatEntry(
                 @Nonnull String baseItemId,
                 short maxDurability,

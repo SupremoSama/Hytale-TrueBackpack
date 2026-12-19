@@ -1,8 +1,13 @@
 package com.supremosan.truebackpack.config.hat;
 
 import com.hypixel.hytale.protocol.ColorLight;
+import com.hypixel.hytale.protocol.Direction;
+import com.hypixel.hytale.protocol.EntityPart;
+import com.hypixel.hytale.server.core.asset.type.model.config.ModelParticle;
 import com.supremosan.truebackpack.config.ConfigHelper;
 import com.supremosan.truebackpack.registries.HatRegistry;
+
+import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.logging.Level;
@@ -11,6 +16,10 @@ import java.util.logging.Logger;
 public final class HatConfigService {
 
     private static final String CONFIG_FILE = "hats.json";
+    static final int TORCH_BANDANA_ACTIVATION_LIGHT = 8;
+    static final String TORCH_BANDANA_FIRE = "Torch_Bandana_Fire";
+    static final String TORCH_BANDANA_FIRE_NODE = "TB-Torch-Fire";
+    static final float TORCH_BANDANA_FIRE_SCALE = 0.35f;
 
     private HatConfigService() {
     }
@@ -47,6 +56,17 @@ public final class HatConfigService {
                 light.blue = 8;
                 changed = true;
             }
+            if (e.activationLightLevel == null) {
+                e.activationLightLevel = TORCH_BANDANA_ACTIVATION_LIGHT;
+                changed = true;
+            }
+            if (e.flame == null) {
+                e.flame = new HatConfig.FlameEntry();
+                e.flame.particleSystem = TORCH_BANDANA_FIRE;
+                e.flame.node = TORCH_BANDANA_FIRE_NODE;
+                e.flame.scale = TORCH_BANDANA_FIRE_SCALE;
+                changed = true;
+            }
         }
         return changed;
     }
@@ -71,7 +91,9 @@ public final class HatConfigService {
                         e.model,
                         e.texture,
                         e.unlitTexture,
-                        light
+                        light,
+                        e.activationLightLevel == null ? HatRegistry.HatEntry.ALWAYS_LIT : Math.max(0, e.activationLightLevel),
+                        resolveFlame(e, logger)
                 ));
                 count++;
             } catch (Exception ex) {
@@ -91,6 +113,18 @@ public final class HatConfigService {
         }
 
         return new ColorLight(e.dynamicLight.radius, e.dynamicLight.red, e.dynamicLight.green, e.dynamicLight.blue);
+    }
+
+    private static ModelParticle resolveFlame(HatConfig.Entry e, Logger logger) {
+        if (e.flame == null) return null;
+
+        if (!e.flame.isValid()) {
+            logger.log(Level.WARNING, "[TrueBackpack] Hat '" + e.itemId + "' has an invalid flame block (needs particleSystem, node and a scale > 0); ignoring.");
+            return null;
+        }
+
+        return new ModelParticle(e.flame.particleSystem, EntityPart.Self, e.flame.node, null, e.flame.scale,
+                new Vector3f(), new Direction(0f, 0f, 0f), false, true);
     }
 
     private static String entryDescription(HatConfig.Entry e) {

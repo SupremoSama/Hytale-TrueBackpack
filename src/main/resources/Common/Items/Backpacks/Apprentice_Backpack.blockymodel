@@ -3,29 +3,12 @@
     {
       "id": "1",
       "name": "Chest",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-      },
-      "orientation": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 1.0
-      },
+      "position": {"x": 0, "y": 0, "z": 0},
+      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
       "shape": {
         "type": "none",
-        "offset": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0
-        },
-        "stretch": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0
-        },
+        "offset": {"x": 0, "y": 0, "z": 0},
+        "stretch": {"x": 1, "y": 1, "z": 1},
         "settings": {
           "isPiece": true
         },
@@ -37,31 +20,14 @@
       },
       "children": [
         {
-          "id": "hinge-1",
+          "id": "2",
           "name": "TB-Apprentice",
-          "position": {
-            "x": 0.0,
-            "y": 8.0,
-            "z": -12.0
-          },
-          "orientation": {
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.0,
-            "w": 1.0
-          },
+          "position": {"x": 0, "y": 8, "z": -12},
+          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
           "shape": {
             "type": "none",
-            "offset": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "stretch": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
+            "offset": {"x": 0, "y": 0, "z": 0},
+            "stretch": {"x": 1, "y": 1, "z": 1},
             "settings": {
               "isPiece": false
             },
@@ -73,31 +39,14 @@
           },
           "children": [
             {
-              "id": "2",
+              "id": "3",
               "name": "Backpack mount",
-              "position": {
-                "x": 0.0,
-                "y": -24.5,
-                "z": -8.9
-              },
-              "orientation": {
-                "x": 0.0,
-                "y": 1.0,
-                "z": 0.0,
-                "w": 0.0
-              },
+              "position": {"x": 0, "y": -17.5, "z": -6.9},
+              "orientation": {"x": 0, "y": 1, "z": 0, "w": 0},
               "shape": {
                 "type": "none",
-                "offset": {
-                  "x": 0.0,
-                  "y": 0.0,
-                  "z": 0.0
-                },
-                "stretch": {
-                  "x": 0.0,
-                  "y": 0.0,
-                  "z": 0.0
-                },
+                "offset": {"x": 0, "y": 0, "z": 0},
+                "stretch": {"x": 1, "y": 1, "z": 1},
                 "settings": {
                   "isPiece": false
                 },
@@ -109,31 +58,14 @@
               },
               "children": [
                 {
-                  "id": "3",
+                  "id": "4",
                   "name": "Backpack",
-                  "position": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                  },
-                  "orientation": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0,
-                    "w": 1.0
-                  },
+                  "position": {"x": 0, "y": 0, "z": 0},
+                  "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
                   "shape": {
                     "type": "none",
-                    "offset": {
-                      "x": 0.0,
-                      "y": 0.0,
-                      "z": 0.0
-                    },
-                    "stretch": {
-                      "x": 0.0,
-                      "y": 0.0,
-                      "z": 0.0
-                    },
+                    "offset": {"x": 0, "y": 0, "z": 0},
+                    "stretch": {"x": 1, "y": 1, "z": 1},
                     "settings": {
                       "isPiece": false
                     },
@@ -145,202 +77,47 @@
                   },
                   "children": [
                     {
-                      "id": "4",
-                      "name": "Pack lining",
-                      "position": {
-                        "x": 0.0,
-                        "y": 17.925,
-                        "z": 0.0
-                      },
-                      "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                      },
-                      "shape": {
-                        "type": "box",
-                        "offset": {
-                          "x": 0.0,
-                          "y": 0.0,
-                          "z": 0.0
-                        },
-                        "stretch": {
-                          "x": 1.5,
-                          "y": 1.5,
-                          "z": -1.5
-                        },
-                        "settings": {
-                          "isPiece": false,
-                          "size": {
-                            "x": 16.0,
-                            "y": 10.0,
-                            "z": 8.0
-                          }
-                        },
-                        "textureLayout": {
-                          "front": {
-                            "offset": {
-                              "x": 92,
-                              "y": 28
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
-                          "back": {
-                            "offset": {
-                              "x": 92,
-                              "y": 28
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
-                          "left": {
-                            "offset": {
-                              "x": 108,
-                              "y": 28
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
-                          "right": {
-                            "offset": {
-                              "x": 108,
-                              "y": 28
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
-                          "bottom": {
-                            "offset": {
-                              "x": 52,
-                              "y": 29
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          }
-                        },
-                        "unwrapMode": "custom",
-                        "visible": true,
-                        "doubleSided": false,
-                        "shadingMode": "standard"
-                      },
-                      "children": []
-                    },
-                    {
                       "id": "5",
                       "name": "Pack body",
-                      "position": {
-                        "x": 0.0,
-                        "y": 12.75,
-                        "z": 0.0
-                      },
-                      "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                      },
+                      "position": {"x": 0, "y": 11, "z": 0},
+                      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
                       "shape": {
                         "type": "box",
-                        "offset": {
-                          "x": 0.0,
-                          "y": 0.0,
-                          "z": 0.0
-                        },
-                        "stretch": {
-                          "x": 1.5,
-                          "y": 1.5,
-                          "z": 1.5
-                        },
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 1, "y": 1, "z": 1},
                         "settings": {
                           "isPiece": false,
-                          "size": {
-                            "x": 20.0,
-                            "y": 17.0,
-                            "z": 12.0
-                          }
+                          "size": {"x": 24, "y": 22, "z": 14}
                         },
                         "textureLayout": {
-                          "front": {
-                            "offset": {
-                              "x": 51,
-                              "y": 0
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
                           "back": {
-                            "offset": {
-                              "x": 71,
-                              "y": 0
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
-                          "left": {
-                            "offset": {
-                              "x": 91,
-                              "y": 0
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 177, "y": 0},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "right": {
-                            "offset": {
-                              "x": 91,
-                              "y": 0
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 201, "y": 0},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "front": {
+                            "offset": {"x": 153, "y": 0},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "left": {
+                            "offset": {"x": 201, "y": 0},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "top": {
-                            "offset": {
-                              "x": 52,
-                              "y": 17
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 130, "y": 50},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "bottom": {
-                            "offset": {
-                              "x": 72,
-                              "y": 17
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 154, "y": 50},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           }
                         },
@@ -348,108 +125,45 @@
                         "visible": true,
                         "doubleSided": false,
                         "shadingMode": "standard"
-                      },
-                      "children": []
+                      }
                     },
                     {
                       "id": "6",
-                      "name": "Pack pocket",
-                      "position": {
-                        "x": 0.0,
-                        "y": 6.75,
-                        "z": 11.25
-                      },
-                      "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                      },
+                      "name": "Pack lining",
+                      "position": {"x": 0, "y": 16, "z": 0},
+                      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
                       "shape": {
                         "type": "box",
-                        "offset": {
-                          "x": 0.0,
-                          "y": 0.0,
-                          "z": 0.0
-                        },
-                        "stretch": {
-                          "x": 1.5,
-                          "y": 1.5,
-                          "z": 1.5
-                        },
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 1, "y": 1, "z": -1},
                         "settings": {
                           "isPiece": false,
-                          "size": {
-                            "x": 12.0,
-                            "y": 7.0,
-                            "z": 4.0
-                          }
+                          "size": {"x": 20, "y": 12, "z": 10}
                         },
                         "textureLayout": {
-                          "front": {
-                            "offset": {
-                              "x": 68,
-                              "y": 29
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
                           "back": {
-                            "offset": {
-                              "x": 80,
-                              "y": 29
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
-                          "left": {
-                            "offset": {
-                              "x": 47,
-                              "y": 27
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 62, "y": 66},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "right": {
-                            "offset": {
-                              "x": 47,
-                              "y": 27
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 82, "y": 66},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
-                          "top": {
-                            "offset": {
-                              "x": 0,
-                              "y": 34
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                          "front": {
+                            "offset": {"x": 42, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "left": {
+                            "offset": {"x": 82, "y": 66},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "bottom": {
-                            "offset": {
-                              "x": 12,
-                              "y": 34
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 106, "y": 66},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           }
                         },
@@ -457,108 +171,50 @@
                         "visible": true,
                         "doubleSided": false,
                         "shadingMode": "standard"
-                      },
-                      "children": []
+                      }
                     },
                     {
                       "id": "7",
-                      "name": "Pack side pocket",
-                      "position": {
-                        "x": -16.5,
-                        "y": 7.5,
-                        "z": 0.0
-                      },
-                      "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                      },
+                      "name": "Pack pocket",
+                      "position": {"x": 0, "y": 5.5, "z": 9},
+                      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
                       "shape": {
                         "type": "box",
-                        "offset": {
-                          "x": 0.0,
-                          "y": 0.0,
-                          "z": 0.0
-                        },
-                        "stretch": {
-                          "x": 1.5,
-                          "y": 1.5,
-                          "z": 1.5
-                        },
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 1, "y": 1, "z": 1},
                         "settings": {
                           "isPiece": false,
-                          "size": {
-                            "x": 3.0,
-                            "y": 8.0,
-                            "z": 8.0
-                          }
+                          "size": {"x": 16, "y": 9, "z": 4}
                         },
                         "textureLayout": {
-                          "front": {
-                            "offset": {
-                              "x": 44,
-                              "y": 19
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
                           "back": {
-                            "offset": {
-                              "x": 47,
-                              "y": 19
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
-                          "left": {
-                            "offset": {
-                              "x": 116,
-                              "y": 28
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 156, "y": 66},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "right": {
-                            "offset": {
-                              "x": 116,
-                              "y": 28
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 172, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "front": {
+                            "offset": {"x": 140, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "left": {
+                            "offset": {"x": 172, "y": 66},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "top": {
-                            "offset": {
-                              "x": 125,
-                              "y": 26
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 89, "y": 78},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "bottom": {
-                            "offset": {
-                              "x": 44,
-                              "y": 27
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 105, "y": 78},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           }
                         },
@@ -566,108 +222,50 @@
                         "visible": true,
                         "doubleSided": false,
                         "shadingMode": "standard"
-                      },
-                      "children": []
+                      }
                     },
                     {
                       "id": "8",
                       "name": "Pack side pocket",
-                      "position": {
-                        "x": 16.5,
-                        "y": 7.5,
-                        "z": 0.0
-                      },
-                      "orientation": {
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.0,
-                        "w": 1.0
-                      },
+                      "position": {"x": -13.5, "y": 6, "z": 1.5},
+                      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
                       "shape": {
                         "type": "box",
-                        "offset": {
-                          "x": 0.0,
-                          "y": 0.0,
-                          "z": 0.0
-                        },
-                        "stretch": {
-                          "x": 1.5,
-                          "y": 1.5,
-                          "z": 1.5
-                        },
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 1, "y": 1, "z": 1},
                         "settings": {
                           "isPiece": false,
-                          "size": {
-                            "x": 3.0,
-                            "y": 8.0,
-                            "z": 8.0
-                          }
+                          "size": {"x": 3, "y": 10, "z": 8}
                         },
                         "textureLayout": {
-                          "front": {
-                            "offset": {
-                              "x": 44,
-                              "y": 19
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
                           "back": {
-                            "offset": {
-                              "x": 47,
-                              "y": 19
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
-                            "angle": 0
-                          },
-                          "left": {
-                            "offset": {
-                              "x": 116,
-                              "y": 28
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 137, "y": 66},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "right": {
-                            "offset": {
-                              "x": 116,
-                              "y": 28
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 126, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "front": {
+                            "offset": {"x": 134, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "left": {
+                            "offset": {"x": 126, "y": 66},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "top": {
-                            "offset": {
-                              "x": 125,
-                              "y": 26
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 176, "y": 66},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           },
                           "bottom": {
-                            "offset": {
-                              "x": 44,
-                              "y": 27
-                            },
-                            "mirror": {
-                              "x": false,
-                              "y": false
-                            },
+                            "offset": {"x": 179, "y": 66},
+                            "mirror": {"x": false, "y": false},
                             "angle": 0
                           }
                         },
@@ -675,35 +273,68 @@
                         "visible": true,
                         "doubleSided": false,
                         "shadingMode": "standard"
-                      },
-                      "children": []
+                      }
                     },
                     {
-                      "id": "hinge-2",
+                      "id": "9",
+                      "name": "Pack side pocket",
+                      "position": {"x": 13.5, "y": 6, "z": 1.5},
+                      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+                      "shape": {
+                        "type": "box",
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 1, "y": 1, "z": 1},
+                        "settings": {
+                          "isPiece": false,
+                          "size": {"x": 3, "y": 10, "z": 8}
+                        },
+                        "textureLayout": {
+                          "back": {
+                            "offset": {"x": 137, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "right": {
+                            "offset": {"x": 126, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "front": {
+                            "offset": {"x": 134, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "left": {
+                            "offset": {"x": 126, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "top": {
+                            "offset": {"x": 176, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          },
+                          "bottom": {
+                            "offset": {"x": 179, "y": 66},
+                            "mirror": {"x": false, "y": false},
+                            "angle": 0
+                          }
+                        },
+                        "unwrapMode": "custom",
+                        "visible": true,
+                        "doubleSided": false,
+                        "shadingMode": "standard"
+                      }
+                    },
+                    {
+                      "id": "10",
                       "name": "TB-Apprentice-Lid",
-                      "position": {
-                        "x": 0.0,
-                        "y": 24.8,
-                        "z": -8.7
-                      },
-                      "orientation": {
-                        "x": 0.0,
-                        "y": 1.0,
-                        "z": 0.0,
-                        "w": 0.0
-                      },
+                      "position": {"x": 0, "y": 22, "z": -7},
+                      "orientation": {"x": 0, "y": 1, "z": 0, "w": 0},
                       "shape": {
                         "type": "none",
-                        "offset": {
-                          "x": 0,
-                          "y": 0,
-                          "z": 0
-                        },
-                        "stretch": {
-                          "x": 1,
-                          "y": 1,
-                          "z": 1
-                        },
+                        "offset": {"x": 0, "y": 0, "z": 0},
+                        "stretch": {"x": 1, "y": 1, "z": 1},
                         "settings": {
                           "isPiece": false
                         },
@@ -715,31 +346,14 @@
                       },
                       "children": [
                         {
-                          "id": "9",
+                          "id": "11",
                           "name": "Pack lid",
-                          "position": {
-                            "x": 0.0,
-                            "y": 0.7,
-                            "z": 0.3
-                          },
-                          "orientation": {
-                            "x": 0.0,
-                            "y": 1.0,
-                            "z": 0.0,
-                            "w": 0.0
-                          },
+                          "position": {"x": 0, "y": 0, "z": 0},
+                          "orientation": {"x": 0, "y": 1, "z": 0, "w": 0},
                           "shape": {
                             "type": "none",
-                            "offset": {
-                              "x": 0.0,
-                              "y": 0.0,
-                              "z": 0.0
-                            },
-                            "stretch": {
-                              "x": 0.0,
-                              "y": 0.0,
-                              "z": 0.0
-                            },
+                            "offset": {"x": 0, "y": 0, "z": 0},
+                            "stretch": {"x": 1, "y": 1, "z": 1},
                             "settings": {
                               "isPiece": false
                             },
@@ -751,104 +365,47 @@
                           },
                           "children": [
                             {
-                              "id": "10",
+                              "id": "12",
                               "name": "Pack lid panel",
-                              "position": {
-                                "x": 0.0,
-                                "y": 1.5,
-                                "z": 9.0
-                              },
-                              "orientation": {
-                                "x": 0.0,
-                                "y": 0.0,
-                                "z": 0.0,
-                                "w": 1.0
-                              },
+                              "position": {"x": 0, "y": 1.5, "z": 7},
+                              "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
                               "shape": {
                                 "type": "box",
-                                "offset": {
-                                  "x": 0.0,
-                                  "y": 0.0,
-                                  "z": 0.0
-                                },
-                                "stretch": {
-                                  "x": 1.44,
-                                  "y": 1.5,
-                                  "z": 1.455
-                                },
+                                "offset": {"x": 0, "y": 0, "z": 0},
+                                "stretch": {"x": 0.90625, "y": 1, "z": 1},
                                 "settings": {
                                   "isPiece": false,
-                                  "size": {
-                                    "x": 22.0,
-                                    "y": 3.0,
-                                    "z": 14.0
-                                  }
+                                  "size": {"x": 26, "y": 3, "z": 16}
                                 },
                                 "textureLayout": {
-                                  "front": {
-                                    "offset": {
-                                      "x": 29,
-                                      "y": 35
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
                                   "back": {
-                                    "offset": {
-                                      "x": 68,
-                                      "y": 36
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "left": {
-                                    "offset": {
-                                      "x": 51,
-                                      "y": 37
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
+                                    "offset": {"x": 214, "y": 78},
+                                    "mirror": {"x": false, "y": false},
                                     "angle": 0
                                   },
                                   "right": {
-                                    "offset": {
-                                      "x": 51,
-                                      "y": 37
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
+                                    "offset": {"x": 240, "y": 78},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "front": {
+                                    "offset": {"x": 188, "y": 78},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "left": {
+                                    "offset": {"x": 240, "y": 78},
+                                    "mirror": {"x": false, "y": false},
                                     "angle": 0
                                   },
                                   "top": {
-                                    "offset": {
-                                      "x": 103,
-                                      "y": 0
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
+                                    "offset": {"x": 27, "y": 50},
+                                    "mirror": {"x": false, "y": false},
                                     "angle": 0
                                   },
                                   "bottom": {
-                                    "offset": {
-                                      "x": 103,
-                                      "y": 14
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
+                                    "offset": {"x": 53, "y": 50},
+                                    "mirror": {"x": false, "y": false},
                                     "angle": 0
                                   }
                                 },
@@ -856,35 +413,150 @@
                                 "visible": true,
                                 "doubleSided": false,
                                 "shadingMode": "standard"
-                              },
-                              "children": []
+                              }
                             },
                             {
-                              "id": "hinge-3",
+                              "id": "13",
+                              "name": "Pack handle",
+                              "position": {"x": 0, "y": 5, "z": 7},
+                              "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+                              "shape": {
+                                "type": "box",
+                                "offset": {"x": 0, "y": 0, "z": 0},
+                                "stretch": {"x": 1, "y": 1, "z": 1},
+                                "settings": {
+                                  "isPiece": false,
+                                  "size": {"x": 10, "y": 2, "z": 2}
+                                },
+                                "textureLayout": {
+                                  "back": {
+                                    "offset": {"x": 65, "y": 82},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "right": {
+                                    "offset": {"x": 123, "y": 82},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "front": {
+                                    "offset": {"x": 55, "y": 82},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "left": {
+                                    "offset": {"x": 123, "y": 82},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "top": {
+                                    "offset": {"x": 75, "y": 82},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "bottom": {
+                                    "offset": {"x": 85, "y": 82},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  }
+                                },
+                                "unwrapMode": "custom",
+                                "visible": true,
+                                "doubleSided": false,
+                                "shadingMode": "standard"
+                              }
+                            },
+                            {
+                              "id": "14",
+                              "name": "Pack handle post",
+                              "position": {"x": -4, "y": 3.5, "z": 7},
+                              "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+                              "shape": {
+                                "type": "box",
+                                "offset": {"x": 0, "y": 0, "z": 0},
+                                "stretch": {"x": 1, "y": 1, "z": 1},
+                                "settings": {
+                                  "isPiece": false,
+                                  "size": {"x": 2, "y": 1, "z": 2}
+                                },
+                                "textureLayout": {
+                                  "back": {
+                                    "offset": {"x": 32, "y": 85},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "right": {
+                                    "offset": {"x": 34, "y": 85},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "front": {
+                                    "offset": {"x": 30, "y": 85},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "left": {
+                                    "offset": {"x": 34, "y": 85},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  }
+                                },
+                                "unwrapMode": "custom",
+                                "visible": true,
+                                "doubleSided": false,
+                                "shadingMode": "standard"
+                              }
+                            },
+                            {
+                              "id": "15",
+                              "name": "Pack handle post",
+                              "position": {"x": 4, "y": 3.5, "z": 7},
+                              "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+                              "shape": {
+                                "type": "box",
+                                "offset": {"x": 0, "y": 0, "z": 0},
+                                "stretch": {"x": 1, "y": 1, "z": 1},
+                                "settings": {
+                                  "isPiece": false,
+                                  "size": {"x": 2, "y": 1, "z": 2}
+                                },
+                                "textureLayout": {
+                                  "back": {
+                                    "offset": {"x": 32, "y": 85},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "right": {
+                                    "offset": {"x": 34, "y": 85},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "front": {
+                                    "offset": {"x": 30, "y": 85},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  },
+                                  "left": {
+                                    "offset": {"x": 34, "y": 85},
+                                    "mirror": {"x": false, "y": false},
+                                    "angle": 0
+                                  }
+                                },
+                                "unwrapMode": "custom",
+                                "visible": true,
+                                "doubleSided": false,
+                                "shadingMode": "standard"
+                              }
+                            },
+                            {
+                              "id": "16",
                               "name": "TB-Apprentice-Flap",
-                              "position": {
-                                "x": 0.0,
-                                "y": 2.4,
-                                "z": 18.825
-                              },
-                              "orientation": {
-                                "x": 0.0,
-                                "y": 1.0,
-                                "z": 0.0,
-                                "w": 0.0
-                              },
+                              "position": {"x": 0, "y": 2.5, "z": 14.5},
+                              "orientation": {"x": 0, "y": 1, "z": 0, "w": 0},
                               "shape": {
                                 "type": "none",
-                                "offset": {
-                                  "x": 0,
-                                  "y": 0,
-                                  "z": 0
-                                },
-                                "stretch": {
-                                  "x": 1,
-                                  "y": 1,
-                                  "z": 1
-                                },
+                                "offset": {"x": 0, "y": 0, "z": 0},
+                                "stretch": {"x": 1, "y": 1, "z": 1},
                                 "settings": {
                                   "isPiece": false
                                 },
@@ -896,31 +568,14 @@
                               },
                               "children": [
                                 {
-                                  "id": "11",
+                                  "id": "17",
                                   "name": "Pack flap",
-                                  "position": {
-                                    "x": 0.0,
-                                    "y": 0.0,
-                                    "z": 0.0
-                                  },
-                                  "orientation": {
-                                    "x": 0.0,
-                                    "y": 0.99813,
-                                    "z": 0.06105,
-                                    "w": 0.0
-                                  },
+                                  "position": {"x": 0, "y": 0, "z": 0},
+                                  "orientation": {"x": 0, "y": 0.99813, "z": 0.0611, "w": 0},
                                   "shape": {
                                     "type": "none",
-                                    "offset": {
-                                      "x": 0.0,
-                                      "y": 0.0,
-                                      "z": 0.0
-                                    },
-                                    "stretch": {
-                                      "x": 0.0,
-                                      "y": 0.0,
-                                      "z": 0.0
-                                    },
+                                    "offset": {"x": 0, "y": 0, "z": 0},
+                                    "stretch": {"x": 1, "y": 1, "z": 1},
                                     "settings": {
                                       "isPiece": false
                                     },
@@ -932,104 +587,47 @@
                                   },
                                   "children": [
                                     {
-                                      "id": "12",
+                                      "id": "18",
                                       "name": "Pack flap panel",
-                                      "position": {
-                                        "x": 0.0,
-                                        "y": -7.5,
-                                        "z": 0.75
-                                      },
-                                      "orientation": {
-                                        "x": 0.0,
-                                        "y": 0.0,
-                                        "z": 0.0,
-                                        "w": 1.0
-                                      },
+                                      "position": {"x": 0, "y": -6, "z": 0.5},
+                                      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
                                       "shape": {
                                         "type": "box",
-                                        "offset": {
-                                          "x": 0.0,
-                                          "y": 0.0,
-                                          "z": 0.0
-                                        },
-                                        "stretch": {
-                                          "x": 1.425,
-                                          "y": 1.5,
-                                          "z": 1.5
-                                        },
+                                        "offset": {"x": 0, "y": 0, "z": 0},
+                                        "stretch": {"x": 0.9375, "y": 1, "z": 1},
                                         "settings": {
                                           "isPiece": false,
-                                          "size": {
-                                            "x": 22.0,
-                                            "y": 10.0,
-                                            "z": 1.0
-                                          }
+                                          "size": {"x": 25, "y": 12, "z": 1}
                                         },
                                         "textureLayout": {
-                                          "front": {
-                                            "offset": {
-                                              "x": 0,
-                                              "y": 24
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
-                                            "angle": 0
-                                          },
                                           "back": {
-                                            "offset": {
-                                              "x": 22,
-                                              "y": 24
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
-                                            "angle": 0
-                                          },
-                                          "left": {
-                                            "offset": {
-                                              "x": 102,
-                                              "y": 17
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 222, "y": 50},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "right": {
-                                            "offset": {
-                                              "x": 102,
-                                              "y": 17
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 97, "y": 66},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "front": {
+                                            "offset": {"x": 197, "y": 50},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "left": {
+                                            "offset": {"x": 97, "y": 66},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "top": {
-                                            "offset": {
-                                              "x": 65,
-                                              "y": 39
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 191, "y": 82},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "bottom": {
-                                            "offset": {
-                                              "x": 103,
-                                              "y": 39
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 216, "y": 82},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           }
                                         },
@@ -1037,108 +635,50 @@
                                         "visible": true,
                                         "doubleSided": false,
                                         "shadingMode": "standard"
-                                      },
-                                      "children": []
+                                      }
                                     },
                                     {
-                                      "id": "13",
+                                      "id": "19",
                                       "name": "Pack buckle strap",
-                                      "position": {
-                                        "x": -11.25,
-                                        "y": -9.525,
-                                        "z": 1.95
-                                      },
-                                      "orientation": {
-                                        "x": 0.0,
-                                        "y": 0.0,
-                                        "z": 0.0,
-                                        "w": 1.0
-                                      },
+                                      "position": {"x": -7.5, "y": -8, "z": 1.5},
+                                      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
                                       "shape": {
                                         "type": "box",
-                                        "offset": {
-                                          "x": 0.0,
-                                          "y": 0.0,
-                                          "z": 0.0
-                                        },
-                                        "stretch": {
-                                          "x": 1.5,
-                                          "y": 1.5,
-                                          "z": 1.5
-                                        },
+                                        "offset": {"x": 0, "y": 0, "z": 0},
+                                        "stretch": {"x": 1, "y": 1, "z": 1},
                                         "settings": {
                                           "isPiece": false,
-                                          "size": {
-                                            "x": 3.0,
-                                            "y": 13.0,
-                                            "z": 1.0
-                                          }
+                                          "size": {"x": 4, "y": 16, "z": 1}
                                         },
                                         "textureLayout": {
-                                          "front": {
-                                            "offset": {
-                                              "x": 125,
-                                              "y": 0
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
-                                            "angle": 0
-                                          },
                                           "back": {
-                                            "offset": {
-                                              "x": 125,
-                                              "y": 13
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
-                                            "angle": 0
-                                          },
-                                          "left": {
-                                            "offset": {
-                                              "x": 51,
-                                              "y": 17
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 97, "y": 50},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "right": {
-                                            "offset": {
-                                              "x": 51,
-                                              "y": 17
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 101, "y": 50},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "front": {
+                                            "offset": {"x": 93, "y": 50},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "left": {
+                                            "offset": {"x": 101, "y": 50},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "top": {
-                                            "offset": {
-                                              "x": 40,
-                                              "y": 23
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 13, "y": 85},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "bottom": {
-                                            "offset": {
-                                              "x": 34,
-                                              "y": 34
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 17, "y": 85},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           }
                                         },
@@ -1146,108 +686,101 @@
                                         "visible": true,
                                         "doubleSided": false,
                                         "shadingMode": "standard"
-                                      },
-                                      "children": []
+                                      }
                                     },
                                     {
-                                      "id": "14",
+                                      "id": "20",
+                                      "name": "Pack buckle strap",
+                                      "position": {"x": 7.5, "y": -8, "z": 1.5},
+                                      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+                                      "shape": {
+                                        "type": "box",
+                                        "offset": {"x": 0, "y": 0, "z": 0},
+                                        "stretch": {"x": 1, "y": 1, "z": 1},
+                                        "settings": {
+                                          "isPiece": false,
+                                          "size": {"x": 4, "y": 16, "z": 1}
+                                        },
+                                        "textureLayout": {
+                                          "back": {
+                                            "offset": {"x": 97, "y": 50},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "right": {
+                                            "offset": {"x": 101, "y": 50},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "front": {
+                                            "offset": {"x": 93, "y": 50},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "left": {
+                                            "offset": {"x": 101, "y": 50},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "top": {
+                                            "offset": {"x": 13, "y": 85},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "bottom": {
+                                            "offset": {"x": 17, "y": 85},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          }
+                                        },
+                                        "unwrapMode": "custom",
+                                        "visible": true,
+                                        "doubleSided": false,
+                                        "shadingMode": "standard"
+                                      }
+                                    },
+                                    {
+                                      "id": "21",
                                       "name": "Pack buckle",
-                                      "position": {
-                                        "x": -11.25,
-                                        "y": -13.5,
-                                        "z": 3.0
-                                      },
-                                      "orientation": {
-                                        "x": 0.0,
-                                        "y": 0.0,
-                                        "z": 0.0,
-                                        "w": 1.0
-                                      },
+                                      "position": {"x": -7.5, "y": -12.5, "z": 2.25},
+                                      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
                                       "shape": {
                                         "type": "box",
-                                        "offset": {
-                                          "x": 0.0,
-                                          "y": 0.0,
-                                          "z": 0.0
-                                        },
-                                        "stretch": {
-                                          "x": 1.5,
-                                          "y": 1.5,
-                                          "z": 1.5
-                                        },
+                                        "offset": {"x": 0, "y": 0, "z": 0},
+                                        "stretch": {"x": 1, "y": 1, "z": 1},
                                         "settings": {
                                           "isPiece": false,
-                                          "size": {
-                                            "x": 5.0,
-                                            "y": 4.0,
-                                            "z": 1.0
-                                          }
+                                          "size": {"x": 4, "y": 4, "z": 1}
                                         },
                                         "textureLayout": {
-                                          "front": {
-                                            "offset": {
-                                              "x": 35,
-                                              "y": 19
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
-                                            "angle": 0
-                                          },
                                           "back": {
-                                            "offset": {
-                                              "x": 24,
-                                              "y": 34
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
-                                            "angle": 0
-                                          },
-                                          "left": {
-                                            "offset": {
-                                              "x": 43,
-                                              "y": 19
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 181, "y": 78},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "right": {
-                                            "offset": {
-                                              "x": 43,
-                                              "y": 19
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 187, "y": 78},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "front": {
+                                            "offset": {"x": 177, "y": 78},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "left": {
+                                            "offset": {"x": 187, "y": 78},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "top": {
-                                            "offset": {
-                                              "x": 35,
-                                              "y": 23
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 5, "y": 85},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "bottom": {
-                                            "offset": {
-                                              "x": 29,
-                                              "y": 34
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 9, "y": 85},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           }
                                         },
@@ -1255,108 +788,50 @@
                                         "visible": true,
                                         "doubleSided": false,
                                         "shadingMode": "standard"
-                                      },
-                                      "children": []
+                                      }
                                     },
                                     {
-                                      "id": "15",
-                                      "name": "Pack buckle strap",
-                                      "position": {
-                                        "x": 11.25,
-                                        "y": -9.525,
-                                        "z": 1.95
-                                      },
-                                      "orientation": {
-                                        "x": 0.0,
-                                        "y": 0.0,
-                                        "z": 0.0,
-                                        "w": 1.0
-                                      },
+                                      "id": "22",
+                                      "name": "Pack buckle",
+                                      "position": {"x": 7.5, "y": -12.5, "z": 2.25},
+                                      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
                                       "shape": {
                                         "type": "box",
-                                        "offset": {
-                                          "x": 0.0,
-                                          "y": 0.0,
-                                          "z": 0.0
-                                        },
-                                        "stretch": {
-                                          "x": 1.5,
-                                          "y": 1.5,
-                                          "z": 1.5
-                                        },
+                                        "offset": {"x": 0, "y": 0, "z": 0},
+                                        "stretch": {"x": 1, "y": 1, "z": 1},
                                         "settings": {
                                           "isPiece": false,
-                                          "size": {
-                                            "x": 3.0,
-                                            "y": 13.0,
-                                            "z": 1.0
-                                          }
+                                          "size": {"x": 4, "y": 4, "z": 1}
                                         },
                                         "textureLayout": {
-                                          "front": {
-                                            "offset": {
-                                              "x": 125,
-                                              "y": 0
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
-                                            "angle": 0
-                                          },
                                           "back": {
-                                            "offset": {
-                                              "x": 125,
-                                              "y": 13
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
-                                            "angle": 0
-                                          },
-                                          "left": {
-                                            "offset": {
-                                              "x": 51,
-                                              "y": 17
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 181, "y": 78},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "right": {
-                                            "offset": {
-                                              "x": 51,
-                                              "y": 17
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 187, "y": 78},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "front": {
+                                            "offset": {"x": 177, "y": 78},
+                                            "mirror": {"x": false, "y": false},
+                                            "angle": 0
+                                          },
+                                          "left": {
+                                            "offset": {"x": 187, "y": 78},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "top": {
-                                            "offset": {
-                                              "x": 40,
-                                              "y": 23
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 5, "y": 85},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           },
                                           "bottom": {
-                                            "offset": {
-                                              "x": 34,
-                                              "y": 34
-                                            },
-                                            "mirror": {
-                                              "x": false,
-                                              "y": false
-                                            },
+                                            "offset": {"x": 9, "y": 85},
+                                            "mirror": {"x": false, "y": false},
                                             "angle": 0
                                           }
                                         },
@@ -1364,295 +839,11 @@
                                         "visible": true,
                                         "doubleSided": false,
                                         "shadingMode": "standard"
-                                      },
-                                      "children": []
+                                      }
                                     }
                                   ]
                                 }
                               ]
-                            },
-                            {
-                              "id": "16",
-                              "name": "Pack handle post",
-                              "position": {
-                                "x": -6.0,
-                                "y": 5.1,
-                                "z": 9.0
-                              },
-                              "orientation": {
-                                "x": 0.0,
-                                "y": 0.0,
-                                "z": 0.0,
-                                "w": 1.0
-                              },
-                              "shape": {
-                                "type": "box",
-                                "offset": {
-                                  "x": 0.0,
-                                  "y": 0.0,
-                                  "z": 0.0
-                                },
-                                "stretch": {
-                                  "x": 1.5,
-                                  "y": 1.5,
-                                  "z": 1.5
-                                },
-                                "settings": {
-                                  "isPiece": false,
-                                  "size": {
-                                    "x": 2.0,
-                                    "y": 2.0,
-                                    "z": 3.0
-                                  }
-                                },
-                                "textureLayout": {
-                                  "front": {
-                                    "offset": {
-                                      "x": 124,
-                                      "y": 34
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "back": {
-                                    "offset": {
-                                      "x": 90,
-                                      "y": 36
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "left": {
-                                    "offset": {
-                                      "x": 65,
-                                      "y": 37
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "right": {
-                                    "offset": {
-                                      "x": 65,
-                                      "y": 37
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  }
-                                },
-                                "unwrapMode": "custom",
-                                "visible": true,
-                                "doubleSided": false,
-                                "shadingMode": "standard"
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "17",
-                              "name": "Pack handle post",
-                              "position": {
-                                "x": 6.0,
-                                "y": 5.1,
-                                "z": 9.0
-                              },
-                              "orientation": {
-                                "x": 0.0,
-                                "y": 0.0,
-                                "z": 0.0,
-                                "w": 1.0
-                              },
-                              "shape": {
-                                "type": "box",
-                                "offset": {
-                                  "x": 0.0,
-                                  "y": 0.0,
-                                  "z": 0.0
-                                },
-                                "stretch": {
-                                  "x": 1.5,
-                                  "y": 1.5,
-                                  "z": 1.5
-                                },
-                                "settings": {
-                                  "isPiece": false,
-                                  "size": {
-                                    "x": 2.0,
-                                    "y": 2.0,
-                                    "z": 3.0
-                                  }
-                                },
-                                "textureLayout": {
-                                  "front": {
-                                    "offset": {
-                                      "x": 124,
-                                      "y": 34
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "back": {
-                                    "offset": {
-                                      "x": 90,
-                                      "y": 36
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "left": {
-                                    "offset": {
-                                      "x": 65,
-                                      "y": 37
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "right": {
-                                    "offset": {
-                                      "x": 65,
-                                      "y": 37
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  }
-                                },
-                                "unwrapMode": "custom",
-                                "visible": true,
-                                "doubleSided": false,
-                                "shadingMode": "standard"
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "18",
-                              "name": "Pack handle",
-                              "position": {
-                                "x": 0.0,
-                                "y": 8.1,
-                                "z": 9.0
-                              },
-                              "orientation": {
-                                "x": 0.0,
-                                "y": 0.0,
-                                "z": 0.0,
-                                "w": 1.0
-                              },
-                              "shape": {
-                                "type": "box",
-                                "offset": {
-                                  "x": 0.0,
-                                  "y": 0.0,
-                                  "z": 0.0
-                                },
-                                "stretch": {
-                                  "x": 1.5,
-                                  "y": 1.5,
-                                  "z": 1.5
-                                },
-                                "settings": {
-                                  "isPiece": false,
-                                  "size": {
-                                    "x": 10.0,
-                                    "y": 2.0,
-                                    "z": 3.0
-                                  }
-                                },
-                                "textureLayout": {
-                                  "front": {
-                                    "offset": {
-                                      "x": 15,
-                                      "y": 38
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "back": {
-                                    "offset": {
-                                      "x": 25,
-                                      "y": 38
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "left": {
-                                    "offset": {
-                                      "x": 65,
-                                      "y": 37
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "right": {
-                                    "offset": {
-                                      "x": 65,
-                                      "y": 37
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "top": {
-                                    "offset": {
-                                      "x": 116,
-                                      "y": 36
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  },
-                                  "bottom": {
-                                    "offset": {
-                                      "x": 0,
-                                      "y": 38
-                                    },
-                                    "mirror": {
-                                      "x": false,
-                                      "y": false
-                                    },
-                                    "angle": 0
-                                  }
-                                },
-                                "unwrapMode": "custom",
-                                "visible": true,
-                                "doubleSided": false,
-                                "shadingMode": "standard"
-                              },
-                              "children": []
                             }
                           ]
                         }
@@ -1665,104 +856,47 @@
           ]
         },
         {
-          "id": "19",
+          "id": "23",
           "name": "L-Strap",
-          "position": {
-            "x": -13.46,
-            "y": 0.14,
-            "z": -2.42
-          },
-          "orientation": {
-            "x": 0.0516,
-            "y": 0.0112,
-            "z": 0.058,
-            "w": 0.9969
-          },
+          "position": {"x": -13.46, "y": 0.14, "z": -2.42},
+          "orientation": {"x": 0.0516, "y": 0.0112, "z": 0.058, "w": 0.99692},
           "shape": {
             "type": "box",
-            "offset": {
-              "x": 0.0,
-              "y": 0.0,
-              "z": 0.0
-            },
-            "stretch": {
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
-            },
+            "offset": {"x": 0, "y": 0, "z": 0},
+            "stretch": {"x": 1, "y": 1, "z": 1},
             "settings": {
               "isPiece": false,
-              "size": {
-                "x": 8.0,
-                "y": 24.0,
-                "z": 19.0
-              }
+              "size": {"x": 8, "y": 24, "z": 19}
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 19,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "back": {
-                "offset": {
-                  "x": 27,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "left": {
-                "offset": {
-                  "x": 0,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 129, "y": 0},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               },
               "right": {
-                "offset": {
-                  "x": 0,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 83, "y": 0},
+                "mirror": {"x": false, "y": false},
+                "angle": 0
+              },
+              "front": {
+                "offset": {"x": 121, "y": 0},
+                "mirror": {"x": false, "y": false},
+                "angle": 0
+              },
+              "left": {
+                "offset": {"x": 83, "y": 0},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               },
               "top": {
-                "offset": {
-                  "x": 35,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 109, "y": 29},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               },
               "bottom": {
-                "offset": {
-                  "x": 43,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 117, "y": 29},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               }
             },
@@ -1770,108 +904,50 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          },
-          "children": []
+          }
         },
         {
-          "id": "20",
+          "id": "24",
           "name": "R-Strap",
-          "position": {
-            "x": 13.46,
-            "y": 0.14,
-            "z": -2.42
-          },
-          "orientation": {
-            "x": 0.0516,
-            "y": -0.0112,
-            "z": -0.058,
-            "w": 0.9969
-          },
+          "position": {"x": 13.46, "y": 0.14, "z": -2.42},
+          "orientation": {"x": 0.0516, "y": -0.0112, "z": -0.058, "w": 0.99692},
           "shape": {
             "type": "box",
-            "offset": {
-              "x": 0.0,
-              "y": 0.0,
-              "z": 0.0
-            },
-            "stretch": {
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
-            },
+            "offset": {"x": 0, "y": 0, "z": 0},
+            "stretch": {"x": 1, "y": 1, "z": 1},
             "settings": {
               "isPiece": false,
-              "size": {
-                "x": 8.0,
-                "y": 24.0,
-                "z": 19.0
-              }
+              "size": {"x": 8, "y": 24, "z": 19}
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 19,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "back": {
-                "offset": {
-                  "x": 27,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "left": {
-                "offset": {
-                  "x": 0,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 145, "y": 0},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               },
               "right": {
-                "offset": {
-                  "x": 0,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 102, "y": 0},
+                "mirror": {"x": false, "y": false},
+                "angle": 0
+              },
+              "front": {
+                "offset": {"x": 137, "y": 0},
+                "mirror": {"x": false, "y": false},
+                "angle": 0
+              },
+              "left": {
+                "offset": {"x": 102, "y": 0},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               },
               "top": {
-                "offset": {
-                  "x": 35,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 141, "y": 29},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               },
               "bottom": {
-                "offset": {
-                  "x": 43,
-                  "y": 0
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
+                "offset": {"x": 149, "y": 29},
+                "mirror": {"x": false, "y": false},
                 "angle": 0
               }
             },
@@ -1879,8 +955,7 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          },
-          "children": []
+          }
         }
       ]
     }

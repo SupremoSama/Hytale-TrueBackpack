@@ -52,6 +52,13 @@
     "Color": "#db8",
     "Radius": 10
   },
+  "Particles": [
+    {
+      "SystemId": "Torch_Bandana_Fire",
+      "TargetNodeName": "TB-Torch-Fire",
+      "Scale": 0.35
+    }
+  ],
   "TranslationProperties": {
     "Name": "server.truebackpack.items.Utility_Torch_Bandana.name"
   }

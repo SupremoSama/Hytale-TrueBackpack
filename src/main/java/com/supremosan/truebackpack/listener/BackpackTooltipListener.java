@@ -12,6 +12,8 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.supremosan.truebackpack.data.BackpackDataStorage;
 import com.supremosan.truebackpack.registries.BackpackRegistry;
 import com.supremosan.truebackpack.ui.BackpackTooltipProvider;
+import com.supremosan.truebackpack.belt.BeltRegistry;
+import com.supremosan.truebackpack.belt.BeltTooltip;
 import com.supremosan.custominventory.CustomInventoryPlugin;
 import com.supremosan.custominventory.api.InventoryItemTooltipContext;
 import com.supremosan.custominventory.api.InventoryItemTooltipDefinition;
@@ -59,6 +61,9 @@ public class BackpackTooltipListener {
     private static String customInventoryTooltip(InventoryItemTooltipContext item) {
         ItemStack stack = item.stack();
         String language = item.inventory().playerRef().getLanguage();
+        if (BeltRegistry.isBelt(stack.getItemId())) {
+            return BeltTooltip.build(stack, language, item.inventory().ref(), item.inventory().store());
+        }
         if ("ARMOR".equals(item.sectionId()) && item.slot() == 1) {
             short capacity = BackpackItemFactory.getTotalCapacity(stack);
             if (capacity == 0) return null;
@@ -117,12 +122,13 @@ public class BackpackTooltipListener {
             ItemWithAllMetadata item = e.getValue();
             if (item == null || item.itemId.isBlank()) continue;
 
-            if (!BackpackRegistry.isBackpack(item.itemId)) continue;
+            boolean belt = BeltRegistry.isBelt(item.itemId);
+            if (!belt && !BackpackRegistry.isBackpack(item.itemId)) continue;
 
             ItemStack stack = buildFakeStack(item);
             if (stack == null) continue;
 
-            String tooltip = BackpackTooltipProvider.buildTooltip(stack, lang);
+            String tooltip = belt ? BeltTooltip.build(stack, lang, null, null) : BackpackTooltipProvider.buildTooltip(stack, lang);
             if (tooltip == null) continue;
 
             ItemWithAllMetadata clone = item.clone();
