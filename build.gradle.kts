@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.supremosan"
-version = "0.3.8"
+version = "0.3.9"
 val javaVersion = 25
 
 repositories {
@@ -60,12 +60,15 @@ java {
     withSourcesJar()
 }
 
+/** "transmog" on the Transmog line (gradle.properties), none on the normal one. */
+val pluginVariant: String? = findProperty("plugin_variant")?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+
 tasks.named<ProcessResources>("processResources") {
     var replaceProperties = mapOf(
         "plugin_group" to findProperty("plugin_group"),
         "plugin_maven_group" to project.group,
         "plugin_name" to project.name,
-        "plugin_version" to project.version,
+        "plugin_version" to (pluginVariant?.let { "${project.version}+$it" } ?: project.version.toString()),
         "server_version" to findProperty("server_version"),
 
         "plugin_description" to findProperty("plugin_description"),
@@ -80,6 +83,10 @@ tasks.named<ProcessResources>("processResources") {
     }
 
     inputs.properties(replaceProperties)
+}
+
+tasks.named<Jar>("jar") {
+    pluginVariant?.let { archiveClassifier.set(it) }
 }
 
 tasks.withType<Jar> {
